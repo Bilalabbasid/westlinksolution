@@ -186,7 +186,7 @@ const corePosts: BlogPost[] = [
         </p>
         <p>
           That is the conversation we start every campaign with. If you want to see how your answers translate into a
-          campaign specification, <Link href="/#contact">send us a short note</Link> about what you sell and where, or
+          campaign specification, <Link href="/contact">send us a short note</Link> about what you sell and where, or
           apply as a partner and your account manager will come prepared.
         </p>
       </>
@@ -366,7 +366,7 @@ const corePosts: BlogPost[] = [
         <p>
           We quote campaigns after this conversation, not before it, because the right price depends on your rates as
           much as ours. If you want help running the numbers for your vertical,{" "}
-          <Link href="/#contact">get in touch</Link>.
+          <Link href="/contact">get in touch</Link>.
         </p>
       </>
     ),
@@ -818,7 +818,7 @@ const corePosts: BlogPost[] = [
           We run all three formats and scope them per vertical rather than pushing a single product. A named account
           manager writes the specification with you, the criteria are yours to approve, and results are reviewed on a
           schedule you agree to before launch. If you are weighing formats for your own team, the quickest way to get a
-          straight answer is to <Link href="/#contact">describe what you sell and how you staff</Link>, and we will tell
+          straight answer is to <Link href="/contact">describe what you sell and how you staff</Link>, and we will tell
           you which format we would start with and why.
         </p>
       </>
@@ -923,7 +923,7 @@ const corePosts: BlogPost[] = [
         </ul>
         <p>
           We scope exclusivity per campaign and record it in the specification you approve. If you are unsure which model
-          suits your team, <Link href="/#contact">tell us how you follow up</Link> and we will recommend one with the
+          suits your team, <Link href="/contact">tell us how you follow up</Link> and we will recommend one with the
           reasoning spelled out.
         </p>
       </>

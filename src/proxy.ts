@@ -16,7 +16,25 @@ import { products } from "@/content/products";
  * matches, so Next serves the not-found page with a true 404 status.
  */
 
-const STATIC_TOP_LEVEL = new Set(["", "blog", "lead-cost-calculator", "terms", "privacy", "california-privacy", "opengraph-image", "apple-icon", "icon", "manifest.webmanifest", "_not-found"]);
+const STATIC_TOP_LEVEL = new Set([
+  "",
+  "about",
+  "how-it-works",
+  "industries",
+  "compliance",
+  "faq",
+  "contact",
+  "blog",
+  "lead-cost-calculator",
+  "terms",
+  "privacy",
+  "california-privacy",
+  "opengraph-image",
+  "apple-icon",
+  "icon",
+  "manifest.webmanifest",
+  "_not-found",
+]);
 const LANDING = new Set(landingPages.map((p) => p.slug));
 const PRODUCTS = new Set(products.map((p) => `${p.parent}/${p.slug}`));
 const BLOG = new Set<string>(blogSlugs);

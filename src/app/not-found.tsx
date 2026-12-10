@@ -22,7 +22,7 @@ export default function NotFound() {
           <ButtonLink href="/" size="lg">
             Go to the home page
           </ButtonLink>
-          <ButtonLink href="/#contact" variant="secondary" size="lg">
+          <ButtonLink href="/contact" variant="secondary" size="lg">
             Contact us
           </ButtonLink>
         </div>

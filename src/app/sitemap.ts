@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = posts[0] ? new Date(`${posts[0].updatedAt}T00:00:00Z`) : SITE_UPDATED;
   return [
     { url: `${base}/`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/industries`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     ...landingPages.map((p) => ({
       url: `${base}/${p.slug}`,
       lastModified: SITE_UPDATED,
@@ -26,6 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
     { url: `${base}/lead-cost-calculator`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/about`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/how-it-works`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${base}/compliance`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${base}/faq`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${base}/contact`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
     ...posts.map((p) => ({
       url: `${base}/blog/${p.slug}`,

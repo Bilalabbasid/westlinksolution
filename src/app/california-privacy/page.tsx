@@ -97,7 +97,7 @@ export default function CaliforniaPrivacyPage() {
           </>
         ) : (
           <>
-            through the <Link href="/#contact">contact form</Link> by starting your message with “California privacy
+            through the <Link href="/contact">contact form</Link> by starting your message with “California privacy
             request”
           </>
         )}

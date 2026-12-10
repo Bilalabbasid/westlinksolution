@@ -1,4 +1,5 @@
 import type { ServiceIcon } from "./industries";
+import { subVerticalProducts } from "./products-subverticals";
 
 export interface ProductPage {
   slug: string;
@@ -28,7 +29,7 @@ export interface ProductPage {
   related: string[];
 }
 
-export const products: ProductPage[] = [
+const coreProducts: ProductPage[] = [
   // ---------------- Insurance ----------------
   {
     slug: "final-expense-leads",
@@ -88,7 +89,7 @@ export const products: ProductPage[] = [
           "Pricing depends on the states, the age range, the delivery format, and the screening required. We quote after the campaign discussion and record the price in writing before launch.",
       },
     ],
-    related: ["medicare-leads", "life-insurance-leads"],
+    related: ["medicare-leads", "life-insurance-leads", "mortgage-protection-leads"],
   },
   {
     slug: "auto-insurance-leads",
@@ -219,7 +220,7 @@ export const products: ProductPage[] = [
           "Prospects outside the eligibility window are not transferred. If you want them as web leads for a later follow-up, the specification can include that as a separate delivery.",
       },
     ],
-    related: ["final-expense-leads", "health-insurance-leads"],
+    related: ["final-expense-leads", "health-insurance-leads", "life-insurance-leads"],
   },
   {
     slug: "health-insurance-leads",
@@ -354,7 +355,7 @@ export const products: ProductPage[] = [
           "Pricing depends on states, age range, coverage goal, and delivery format. It is quoted after the campaign discussion and recorded before launch.",
       },
     ],
-    related: ["final-expense-leads", "home-insurance-leads"],
+    related: ["mortgage-protection-leads", "final-expense-leads", "home-insurance-leads"],
   },
   {
     slug: "home-insurance-leads",
@@ -559,7 +560,7 @@ export const products: ProductPage[] = [
           "Ownership is a standard screening question, and renters can be excluded or routed separately.",
       },
     ],
-    related: ["plumbing-leads", "roofing-leads"],
+    related: ["plumbing-leads", "roofing-leads", "solar-leads"],
   },
   {
     slug: "plumbing-leads",
@@ -1001,6 +1002,8 @@ export const products: ProductPage[] = [
     related: ["mva-leads", "ssdi-leads"],
   },
 ];
+
+export const products: ProductPage[] = [...coreProducts, ...subVerticalProducts];
 
 export function getProduct(parent: string, slug: string): ProductPage | undefined {
   return products.find((p) => p.parent === parent && p.slug === slug);

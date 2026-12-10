@@ -309,7 +309,7 @@ export default function TermsPage() {
         Website or by emailing any address you have on file with us; an email notice is deemed given on the day it is
         sent. Legal notices to us must be sent by certified first-class U.S. mail, return receipt requested, to {address}.
         Notices about copyright or other intellectual-property infringement must follow Section 10. For questions about
-        this Agreement or any non-legal matter, use the <Link href="/#contact">contact form</Link>.
+        this Agreement or any non-legal matter, use the <Link href="/contact">contact form</Link>.
       </p>
       <p>
         You may not assign this Agreement except by operation of law; {brand} may assign its rights without condition.
@@ -357,7 +357,7 @@ export default function TermsPage() {
           </>
         ) : (
           <>
-            through the <Link href="/#contact">contact form</Link>
+            through the <Link href="/contact">contact form</Link>
           </>
         )}
         . We may suspend or terminate any user who infringes the rights of {brand} or others and remove or disable the
@@ -439,7 +439,7 @@ export default function TermsPage() {
           </>
         ) : null}
         {hasAddress() ? <>, or by mail to {address}</> : null}. For non-legal matters, use the{" "}
-        <Link href="/#contact">contact form</Link>.
+        <Link href="/contact">contact form</Link>.
       </p>
     </LegalPage>
   );

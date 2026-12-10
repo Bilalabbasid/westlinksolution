@@ -1,3 +1,11 @@
+import { subVerticalProductDetails } from "./product-details-subverticals";
+export {
+  productEditorialGuides,
+  type AuthoritativeSource,
+  type ProductEditorialGuide,
+  type ProductMistakeFix,
+} from "./product-editorial";
+
 /**
  * Deep vertical-specific content rendered on each `/[slug]/[product]` page.
  * Kept separate from `products.ts` so `src/proxy.ts` does not bundle rich page copy.
@@ -43,7 +51,7 @@ export interface ProductDeepDetails {
   extraFaqs: Array<{ question: string; answer: string }>;
 }
 
-export const productDetails: Record<string, ProductDeepDetails> = {
+const coreProductDetails: Record<string, ProductDeepDetails> = {
   "medicare-leads": {
     seoTitle: "Medicare Leads, T65 & Live Transfers for Agents | Westlink",
     verticalValue: "Medicare",
@@ -1491,4 +1499,9 @@ export const productDetails: Record<string, ProductDeepDetails> = {
       },
     ],
   },
+};
+
+export const productDetails: Record<string, ProductDeepDetails> = {
+  ...coreProductDetails,
+  ...subVerticalProductDetails,
 };

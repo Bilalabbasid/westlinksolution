@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 
 const links: Record<Capability["id"], { label: string; href: string } | null> = {
-  leads: { label: "Insurance, home services, debt, and legal leads", href: "/insurance-leads" },
-  calls: { label: "Pay-per-call and live transfer campaigns", href: "/pay-per-call-leads" },
-  support: null,
+  leads: { label: "Browse all insurance & vertical leads", href: "/insurance-leads" },
+  calls: { label: "Pay-per-call & live transfer campaigns", href: "/pay-per-call-leads" },
+  support: { label: "How partnership & compliance work", href: "/how-it-works" },
 };
 
 const icons: Record<Capability["id"], React.ReactNode> = {

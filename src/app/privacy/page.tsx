@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           by email to <ContactLink kind="email" value={email} />,{" "}
         </>
       ) : null}
-      or through our <Link href="/#contact">online contact form</Link>
+      or through our <Link href="/contact">online contact form</Link>
     </>
   );
 

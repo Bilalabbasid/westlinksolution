@@ -44,11 +44,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-/** First sentence of the card text, so search snippets are not cut mid-sentence. */
+/** Trim to <= 160 chars at a clean sentence or word boundary without splitting on abbreviations like "vs.". */
 function metaDescription(text: string): string {
   if (text.length <= 160) return text;
-  const first = text.split(/(?<=\.)\s/)[0];
-  return first.length <= 160 ? first : text.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+  const sentences = text.split(/(?<!\bvs)(?<!\be\.g)(?<!\bi\.e)(?<=\.)\s+/i);
+  if (sentences[0] && sentences[0].length >= 90 && sentences[0].length <= 160) {
+    return sentences[0];
+  }
+  return text.slice(0, 157).replace(/\s+\S*$/, "") + "…";
 }
 
 function structuredData(slug: string) {
@@ -146,9 +149,19 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">{post.description}</p>
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-ink-muted">
-              <span className="text-navy">{siteConfig.brandName} team</span>
+              <Link href="/about#editorial-standards" className="text-navy underline decoration-teal/50 underline-offset-2 hover:text-teal-700">
+                {siteConfig.brandName} Editorial &amp; Partnerships Team
+              </Link>
               <span aria-hidden="true">·</span>
-              <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
+              <time dateTime={post.publishedAt}>Published {formatPostDate(post.publishedAt)}</time>
+              {post.updatedAt !== post.publishedAt ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={post.updatedAt} className="text-teal-700">
+                    Updated {formatPostDate(post.updatedAt)}
+                  </time>
+                </>
+              ) : null}
               <span aria-hidden="true">·</span>
               <span>{post.readingMinutes} min read</span>
             </p>
@@ -175,7 +188,29 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <Body />
             </div>
 
-            <div className="mt-12 rounded-2xl border border-line bg-card p-6 shadow-card sm:p-8">
+            <aside className="mt-10 rounded-2xl border border-line bg-canvas p-5 text-xs leading-relaxed text-ink-muted" aria-label="Editorial review and disclaimer">
+              <p className="font-extrabold uppercase tracking-[0.16em] text-navy">
+                Editorial &amp; compliance review
+              </p>
+              <p className="mt-1.5">
+                Authored and maintained by the{" "}
+                <Link href="/about#editorial-standards" className="font-bold text-teal-700 hover:underline">
+                  {siteConfig.brandName} Editorial &amp; Partnerships Team
+                </Link>{" "}
+                ({siteConfig.operatorLegalName}) · Last reviewed{" "}
+                <time dateTime={post.updatedAt} className="font-semibold text-navy">
+                  {formatPostDate(post.updatedAt)}
+                </time>
+                . Regulatory summaries reference primary federal rules (CMS, FCC, FTC, eCFR) for general educational and
+                operational planning only — not legal advice. Always verify campaign requirements with qualified legal
+                counsel.{" "}
+                <Link href="/compliance" className="font-bold text-teal-700 hover:underline">
+                  View our compliance standards →
+                </Link>
+              </p>
+            </aside>
+
+            <div className="mt-8 rounded-2xl border border-line bg-card p-6 shadow-card sm:p-8">
               <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-teal-700">Talk it through</p>
               <p className="mt-2 text-lg font-extrabold tracking-tight text-navy">Not sure which format fits your team?</p>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">

@@ -115,6 +115,15 @@ export function Header() {
                 <div>
                   <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-ink-subtle">Verticals & formats</p>
                   <ul className="mt-2.5 space-y-1">
+                    <li>
+                      <Link
+                        href="/industries"
+                        onClick={() => setCampaignsOpen(false)}
+                        className="block rounded-lg px-2.5 py-1.5 text-sm font-extrabold text-teal-700 transition-colors hover:bg-teal-50"
+                      >
+                        All Industries &amp; Campaigns →
+                      </Link>
+                    </li>
                     {landingNav.map((item) => (
                       <li key={item.href}>
                         <Link
@@ -160,31 +169,23 @@ export function Header() {
 
           <Link
             href="/publisher-partnerships"
-            className="group relative rounded-lg px-3 py-2 text-sm font-semibold text-navy-500 transition-colors hover:text-teal-700"
+            className="group relative rounded-lg px-2.5 py-2 text-sm font-semibold text-navy-500 transition-colors hover:text-teal-700"
           >
             Publishers
-            <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-teal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
-          </Link>
-
-          <Link
-            href="/lead-cost-calculator"
-            className="group relative rounded-lg px-3 py-2 text-sm font-semibold text-navy-500 transition-colors hover:text-teal-700"
-          >
-            Calculator
-            <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-teal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
+            <span className="absolute inset-x-2.5 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-teal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
           </Link>
 
           {siteConfig.nav
-            .filter((item) => item.href !== "/#industries")
+            .filter((item) => item.href !== "/industries" && item.href !== "/faq")
             .map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={handleHashClick}
-                className="group relative rounded-lg px-3 py-2 text-sm font-semibold text-navy-500 transition-colors hover:text-teal-700"
+                className="group relative rounded-lg px-2.5 py-2 text-sm font-semibold text-navy-500 transition-colors hover:text-teal-700"
               >
                 {item.label}
-                <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-teal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
+                <span className="absolute inset-x-2.5 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-teal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
               </Link>
             ))}
         </nav>

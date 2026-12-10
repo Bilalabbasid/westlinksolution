@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getSiteUrl, hasContactPhone, siteConfig } from "@/config/site";
 import { getLandingPage } from "@/content/landing";
 import { getProduct, getProductsFor, products } from "@/content/products";
-import { productDetails } from "@/content/product-details";
+import { productDetails, productEditorialGuides } from "@/content/product-details";
 import { AnimatedGridPattern } from "@/components/ui/AnimatedGridPattern";
 import { BorderBeam } from "@/components/ui/BorderBeam";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
@@ -48,6 +48,7 @@ function structuredData(parent: string, slug: string) {
   const landing = getLandingPage(parent);
   if (!page || !landing) return null;
   const details = productDetails[page.slug];
+  const editorial = productEditorialGuides[page.slug];
   const allFaqs = [...page.faqs, ...(details?.extraFaqs ?? [])];
   const siteUrl = getSiteUrl();
   const url = `${siteUrl}/${page.parent}/${page.slug}`;
@@ -62,6 +63,7 @@ function structuredData(parent: string, slug: string) {
         url,
         name: fullTitle,
         description: page.description,
+        ...(editorial ? { dateModified: `${editorial.lastReviewedIso}T00:00:00Z` } : {}),
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
         inLanguage: "en-US",
@@ -121,6 +123,7 @@ export default async function ProductPageRoute({ params }: { params: Promise<Par
   if (!page || !landing) notFound();
 
   const details = productDetails[page.slug];
+  const editorial = productEditorialGuides[page.slug];
   const allFaqs = [...page.faqs, ...(details?.extraFaqs ?? [])];
   const siblings = getProductsFor(page.parent).filter((p) => p.slug !== page.slug);
   const related = page.related.map((r) => products.find((p) => p.slug === r)).filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -342,6 +345,113 @@ export default async function ProductPageRoute({ params }: { params: Promise<Par
           </div>
         </div>
       </section>
+
+      {/* People-first buyer playbook, common mistakes, workflow & primary .gov citations */}
+      {editorial ? (
+        <section className="border-t border-line bg-white py-14 sm:py-20" aria-labelledby="product-playbook">
+          <div className="container-x">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
+              <div>
+                <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-teal-700">
+                  Buyer operational playbook
+                </p>
+                <h2
+                  id="product-playbook"
+                  className="mt-3 text-balance text-2xl font-extrabold tracking-[-0.02em] text-navy sm:text-[2rem]"
+                >
+                  {editorial.heading}
+                </h2>
+                <div className="mt-5 space-y-4 text-[0.98rem] leading-relaxed text-ink-muted">
+                  {editorial.paragraphs.map((para) => (
+                    <p key={para.slice(0, 48)}>{para}</p>
+                  ))}
+                </div>
+
+                {editorial.workflowSteps.length > 0 ? (
+                  <div className="mt-8">
+                    <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-navy">
+                      Typical qualification-to-close workflow
+                    </h3>
+                    <ol className="mt-4 grid gap-3.5 sm:grid-cols-2">
+                      {editorial.workflowSteps.map((w, idx) => (
+                        <li key={w.step} className="rounded-2xl border border-line bg-canvas p-4">
+                          <span className="text-xs font-extrabold tracking-[0.18em] text-teal-700">
+                            STEP 0{idx + 1}
+                          </span>
+                          <p className="mt-1.5 text-sm font-extrabold text-navy">{w.step}</p>
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{w.detail}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="space-y-6">
+                {editorial.commonMistakes.length > 0 ? (
+                  <div className="rounded-2xl border border-line bg-canvas p-6 shadow-card">
+                    <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-amber-700">
+                      Common pitfalls to avoid
+                    </p>
+                    <h3 className="mt-2 text-lg font-extrabold tracking-tight text-navy">
+                      Where {page.name.toLowerCase()} campaigns lose margin
+                    </h3>
+                    <ul className="mt-5 space-y-5">
+                      {editorial.commonMistakes.map((item) => (
+                        <li key={item.mistake} className="border-t border-line pt-4 first:border-t-0 first:pt-0">
+                          <p className="text-sm font-extrabold text-navy">Mistake: {item.mistake}</p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                            <span className="font-bold text-teal-700">Better approach: </span>
+                            {item.fix}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                {editorial.authoritativeSources.length > 0 ? (
+                  <div className="rounded-2xl border border-teal/30 bg-teal-50/70 p-6">
+                    <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-teal-700">
+                      Primary regulatory &amp; official sources
+                    </p>
+                    <ul className="mt-4 space-y-3.5">
+                      {editorial.authoritativeSources.map((src) => (
+                        <li key={src.url} className="text-sm leading-relaxed">
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-bold text-navy underline decoration-teal/60 underline-offset-2 transition-colors hover:text-teal-700"
+                          >
+                            {src.label} ↗
+                          </a>
+                          <p className="mt-0.5 text-xs text-ink-muted">{src.note}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 border-t border-teal/20 pt-3 text-xs text-ink-muted">
+                      General operational guidance only — not legal advice. Reviewed{" "}
+                      <time dateTime={editorial.lastReviewedIso} className="font-semibold text-navy">
+                        {editorial.lastReviewedDisplay}
+                      </time>{" "}
+                      by the{" "}
+                      <Link href="/about#editorial-standards" className="font-bold text-teal-700 hover:underline">
+                        {siteConfig.brandName} Editorial &amp; Partnerships Team
+                      </Link>
+                      . See{" "}
+                      <Link href="/compliance" className="font-bold text-teal-700 hover:underline">
+                        our compliance standards
+                      </Link>
+                      .
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* What drives pricing & CPA link */}
       {details && details.costFactors.length > 0 ? (

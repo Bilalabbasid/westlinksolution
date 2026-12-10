@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { getSiteUrl, siteConfig } from "@/config/site";
 import { formatPostDate, getPosts } from "@/content/blog";
 import { AnimatedGridPattern } from "@/components/ui/AnimatedGridPattern";
 import { BlogExplorer } from "@/components/blog/BlogExplorer";
@@ -8,10 +8,10 @@ import { CtaBand } from "@/components/home/CtaBand";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Insurance Lead Gen Guides: Medicare, ACA, Calls & TCPA | Westlink",
+    absolute: "Insurance Lead Gen Guides: Medicare, ACA & Calls | Westlink",
   },
   description:
-    "20 plain-language US industry guides on Medicare T65 & CMS rules, Final Expense transfers, ACA 45 CFR § 155.220, Auto & Home pay-per-call, TCPA 2026 & publisher partnerships.",
+    "20 US industry guides covering Medicare T65 & CMS rules, Final Expense transfers, ACA 45 CFR § 155.220, Auto & Home calls, TCPA 2026 & publisher partnerships.",
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Insurance Lead Gen Guides: Medicare, ACA, Calls & TCPA | Westlink",
@@ -36,6 +36,33 @@ const TOPIC_CLUSTERS = [
   { label: "Break-Even CPA Calculator", href: "/lead-cost-calculator" },
 ];
 
+function structuredData() {
+  const siteUrl = getSiteUrl();
+  const url = `${siteUrl}/blog`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${url}#blog`,
+        url,
+        name: `${siteConfig.brandName} Blog`,
+        description:
+          "20 US industry guides covering Medicare T65 & CMS rules, Final Expense transfers, ACA 45 CFR § 155.220, Auto & Home calls, TCPA 2026 & publisher partnerships.",
+        publisher: { "@id": `${siteUrl}/#organization` },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export default function BlogIndexPage() {
   const list = getPosts().map((p) => ({
     slug: p.slug,
@@ -49,6 +76,10 @@ export default function BlogIndexPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
+      />
       <header className="relative overflow-hidden border-b border-line bg-white">
         <AnimatedGridPattern numSquares={18} maxOpacity={0.16} className="[mask-image:radial-gradient(600px_circle_at_80%_40%,white,transparent)]" />
         <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-teal-100/70 blur-3xl" aria-hidden="true" />

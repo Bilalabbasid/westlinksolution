@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import { getSiteUrl, hasAddress, hasContactEmail, hasContactPhone, siteConfig } from "@/config/site";
-import { faqItems } from "@/content/faq";
 import { industries } from "@/content/industries";
 import { landingNav } from "@/content/landing";
 import { products } from "@/content/products";
-import { About } from "@/components/home/About";
 import { Capabilities } from "@/components/home/Capabilities";
-import { Challenges } from "@/components/home/Challenges";
-import { ContactSection } from "@/components/home/ContactSection";
 import { CtaBand } from "@/components/home/CtaBand";
-import { Faq } from "@/components/home/Faq";
 import { FeaturedGuides } from "@/components/home/FeaturedGuides";
 import { Hero } from "@/components/home/Hero";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { Industries } from "@/components/home/Industries";
 import { Partners } from "@/components/home/Partners";
+import { QuickOverviewStrip } from "@/components/home/QuickOverviewStrip";
 import { Testimonials } from "@/components/home/Testimonials";
-import { VerticalMarquee } from "@/components/home/VerticalMarquee";
+import { VerticalDirectory } from "@/components/home/VerticalDirectory";
 
 export const metadata: Metadata = {
   title: {
@@ -140,17 +134,7 @@ function structuredData() {
     },
   };
 
-  const faq = {
-    "@type": "FAQPage",
-    "@id": `${siteUrl}/#faq`,
-    mainEntity: faqItems.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
-
-  return { "@context": "https://schema.org", "@graph": [organization, website, webpage, services, faq] };
+  return { "@context": "https://schema.org", "@graph": [organization, website, webpage, services] };
 }
 
 export default function HomePage() {
@@ -163,16 +147,11 @@ export default function HomePage() {
       />
       <Hero />
       <Capabilities />
-      <VerticalMarquee />
-      <About />
-      <Industries />
-      <HowItWorks />
-      <Challenges />
+      <VerticalDirectory />
+      <QuickOverviewStrip />
       <Testimonials />
       <Partners />
       <FeaturedGuides />
-      <Faq />
-      <ContactSection />
       <CtaBand />
     </>
   );

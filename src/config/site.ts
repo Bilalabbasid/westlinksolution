@@ -81,25 +81,27 @@ export const siteConfig = {
       "Optional: Westlink may contact me by email, phone, and text message about partnership opportunities, campaign updates, and service announcements. Message and data rates may apply. I can withdraw this permission at any time by replying STOP or contacting Westlink.",
   },
 
-  /** Primary navigation. Hash links scroll on the home page. */
+  /** Primary navigation — every section lives on its own dedicated page. */
   nav: [
-    { label: "About", href: "/#about" },
-    { label: "Industries", href: "/#industries" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "About", href: "/about" },
+    { label: "Industries", href: "/industries" },
+    { label: "How it works", href: "/how-it-works" },
+    { label: "Compliance", href: "/compliance" },
+    { label: "FAQ", href: "/faq" },
     { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Contact", href: "/contact" },
   ],
 
   footerLinks: {
     company: [
       { label: "Home", href: "/" },
-      { label: "About Westlink", href: "/#about" },
-      { label: "Industries", href: "/#industries" },
-      { label: "How partnership works", href: "/#how-it-works" },
-      { label: "FAQ", href: "/#faq" },
+      { label: "About Westlink", href: "/about" },
+      { label: "All Industries & Campaigns", href: "/industries" },
+      { label: "How partnership works", href: "/how-it-works" },
+      { label: "Compliance standards", href: "/compliance" },
+      { label: "FAQ", href: "/faq" },
       { label: "Blog", href: "/blog" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     legal: [
       { label: "Terms of Service", href: "/terms" },

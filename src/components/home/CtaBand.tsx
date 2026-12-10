@@ -40,7 +40,7 @@ export function CtaBand() {
                   {siteConfig.cta.primary}
                   <ArrowIcon className="h-5 w-5" />
                 </OpenOnboardingButton>
-                <ButtonLink href="/#contact" variant="ghost" size="lg" className="justify-center border border-white/25 text-white hover:bg-white/10 hover:text-white">
+                <ButtonLink href="/contact" variant="ghost" size="lg" className="justify-center border border-white/25 text-white hover:bg-white/10 hover:text-white">
                   {siteConfig.cta.contact}
                 </ButtonLink>
                 {hasContactPhone() ? (
