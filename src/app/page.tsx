@@ -10,6 +10,7 @@ import { Challenges } from "@/components/home/Challenges";
 import { ContactSection } from "@/components/home/ContactSection";
 import { CtaBand } from "@/components/home/CtaBand";
 import { Faq } from "@/components/home/Faq";
+import { FeaturedGuides } from "@/components/home/FeaturedGuides";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Industries } from "@/components/home/Industries";
@@ -18,14 +19,16 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { VerticalMarquee } from "@/components/home/VerticalMarquee";
 
 export const metadata: Metadata = {
-  title: `Lead Generation Company for Insurance, Home Services, Debt & Legal | ${siteConfig.brandName}`,
+  title: {
+    absolute: `${siteConfig.brandName} | B2B Leads, Pay-Per-Call & Live Transfers`,
+  },
   description:
-    "Insurance leads, pay-per-call and live transfers, home services leads, debt settlement leads, and legal intake calls for US businesses. Built to your criteria.",
+    "Screened Medicare, life, final expense, MVA, HVAC, and debt settlement leads via live transfers, pay-per-call, or web leads. Scoped to your US states.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: `Lead Generation Company for Insurance, Home Services, Debt & Legal | ${siteConfig.brandName}`,
+    title: `${siteConfig.brandName} | B2B Leads, Pay-Per-Call & Live Transfers`,
     description:
-      "Insurance leads, pay-per-call and live-transfer campaigns, home services leads, debt and student loan leads, and legal intake calls, built to your criteria.",
+      "Screened Medicare, life, final expense, MVA, HVAC, and debt settlement leads via live transfers, pay-per-call, or web leads. Scoped to your US states.",
     url: "/",
   },
 };
@@ -37,9 +40,27 @@ function structuredData() {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: siteConfig.brandName,
+    alternateName: ["Westlink", "Westlink Solutions"],
     url: siteUrl,
-    logo: `${siteUrl}/icon.svg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/apple-icon`,
+      width: 180,
+      height: 180,
+    },
+    image: `${siteUrl}/opengraph-image`,
     description: siteConfig.description,
+    knowsAbout: [
+      "Medicare leads, Turning 65 (T65) and CMS TPMO compliant live transfers",
+      "Final expense and burial insurance live transfers",
+      "ACA / Obamacare under-65 health insurance leads and 45 CFR 155.220 compliance",
+      "Auto, homeowners, life, and mortgage protection insurance leads",
+      "Insurance publisher and pay-per-call affiliate partnerships",
+      "Motor vehicle accident (MVA) legal intake leads",
+      "HVAC pay-per-call and home services lead generation",
+      "Debt settlement and student loan live transfers",
+      "TCPA consent documentation and FCC 26-67 compliance",
+    ],
     parentOrganization: { "@type": "Organization", name: siteConfig.operatorLegalName },
   };
   if (hasContactEmail()) organization.email = siteConfig.contact.email;
@@ -73,7 +94,7 @@ function structuredData() {
     "@type": "WebPage",
     "@id": `${siteUrl}/#webpage`,
     url: siteUrl,
-    name: `Lead Generation Company for Insurance, Home Services, Debt & Legal | ${siteConfig.brandName}`,
+    name: `${siteConfig.brandName} | B2B Leads, Pay-Per-Call & Live Transfers`,
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#organization` },
     inLanguage: "en-US",
@@ -149,6 +170,7 @@ export default function HomePage() {
       <Challenges />
       <Testimonials />
       <Partners />
+      <FeaturedGuides />
       <Faq />
       <ContactSection />
       <CtaBand />

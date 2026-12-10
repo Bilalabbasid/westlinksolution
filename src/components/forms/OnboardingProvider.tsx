@@ -3,9 +3,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { OnboardingModal } from "./OnboardingModal";
 
+interface OpenOnboardingOptions {
+  verticals?: string[];
+}
+
 interface OnboardingContextValue {
   isOpen: boolean;
-  open: () => void;
+  open: (options?: OpenOnboardingOptions) => void;
   close: () => void;
 }
 
@@ -14,10 +18,12 @@ const OnboardingContext = createContext<OnboardingContextValue | null>(null);
 export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [sessionKey, setSessionKey] = useState(0);
+  const [initialVerticals, setInitialVerticals] = useState<string[]>([]);
   const openerRef = useRef<HTMLElement | null>(null);
 
-  const open = useCallback(() => {
+  const open = useCallback((options?: OpenOnboardingOptions) => {
     openerRef.current = (document.activeElement as HTMLElement | null) ?? null;
+    setInitialVerticals(options?.verticals ?? []);
     setSessionKey((k) => k + 1);
     setIsOpen(true);
   }, []);
@@ -35,6 +41,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const check = () => {
       if (window.location.hash === "#partner") {
+        setInitialVerticals([]);
         setSessionKey((k) => k + 1);
         setIsOpen(true);
         history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -50,7 +57,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   return (
     <OnboardingContext.Provider value={value}>
       {children}
-      {isOpen ? <OnboardingModal key={sessionKey} onClose={close} /> : null}
+      {isOpen ? <OnboardingModal key={sessionKey} initialVerticals={initialVerticals} onClose={close} /> : null}
     </OnboardingContext.Provider>
   );
 }

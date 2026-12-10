@@ -7,6 +7,7 @@ export type ServiceIcon =
   | "health"
   | "life"
   | "home"
+  | "mortgage-protection"
   | "hvac"
   | "plumbing"
   | "roofing"
@@ -53,6 +54,7 @@ export const industries: Industry[] = [
       { name: "Health", summary: "Health insurance leads from individuals and families choosing coverage.", icon: "health" },
       { name: "Life Insurance", summary: "Term and whole life leads from people protecting a family, mortgage, or business.", icon: "life" },
       { name: "Home Insurance", summary: "Homeowners leads from owners buying, renewing, or shopping after a rate increase.", icon: "home" },
+      { name: "Mortgage Protection", summary: "Mortgage protection insurance leads from recent homebuyers and refinancers.", icon: "mortgage-protection" },
     ],
     deliverables: [
       "Inbound calls routed to your agents during the hours you choose",

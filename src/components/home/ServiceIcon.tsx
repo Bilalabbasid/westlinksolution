@@ -42,6 +42,13 @@ const paths: Record<ServiceIconName, React.ReactNode> = {
       <path d="M12 13.5a1.8 1.8 0 0 1 1.8 1.8c0 1.6-1.8 2.9-1.8 2.9s-1.8-1.3-1.8-2.9a1.8 1.8 0 0 1 1.8-1.8Z" />
     </>
   ),
+  "mortgage-protection": (
+    <>
+      <path d="M3.5 11 12 4.5l8.5 6.5" />
+      <path d="M6 10v9h6" />
+      <path d="M16.5 12.5 20 14v2.8c0 2.3-1.4 3.9-3.5 4.7-2.1-.8-3.5-2.4-3.5-4.7V14l3.5-1.5Z" />
+    </>
+  ),
   hvac: (
     <>
       <circle cx="12" cy="12" r="2" />

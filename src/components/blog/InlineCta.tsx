@@ -15,13 +15,13 @@ export function InlineCta({ title, body }: InlineCtaProps) {
       <p className="mt-2 text-lg font-extrabold tracking-tight text-navy">{title}</p>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">{body}</p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <OpenOnboardingButton className="justify-center">
-          {siteConfig.cta.primary}
+        <ButtonLink href="#request-quote" variant="primary" className="justify-center">
+          Request campaign quote
           <ArrowIcon className="h-4 w-4" />
-        </OpenOnboardingButton>
-        <ButtonLink href="/#contact" variant="secondary" className="justify-center">
-          {siteConfig.cta.contact}
         </ButtonLink>
+        <OpenOnboardingButton variant="secondary" className="justify-center">
+          {siteConfig.cta.primary}
+        </OpenOnboardingButton>
       </div>
     </aside>
   );

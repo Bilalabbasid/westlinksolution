@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
 import { BorderBeam } from "@/components/ui/BorderBeam";
@@ -7,24 +8,16 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { HeroIllustration } from "./HeroIllustration";
 
 const signals = [
-  { label: "Insurance", sub: "Final expense, auto, Medicare, health", tone: "bg-teal" },
-  { label: "Home services", sub: "HVAC, plumbing, roofing, solar", tone: "bg-amber" },
-  { label: "Financial", sub: "Debt settlement, student loans", tone: "bg-navy" },
+  { label: "Insurance", sub: "Medicare, life, final expense, auto", tone: "bg-teal", href: "/insurance-leads" },
+  { label: "Home services", sub: "HVAC, plumbing, roofing", tone: "bg-amber", href: "/home-services-leads" },
+  { label: "Debt relief", sub: "Debt settlement, student loans", tone: "bg-navy", href: "/debt-settlement-leads" },
+  { label: "Legal intake", sub: "MVA, SSDI, mass tort calls", tone: "bg-teal-700", href: "/legal-intake-leads" },
 ];
-
-const strip = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.9 } },
-};
-const chip = {
-  hidden: { opacity: 0, y: 14, scale: 0.96 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 280, damping: 24 } },
-};
 
 /**
  * Illustration card with pointer-driven 3D tilt (spring-smoothed motion
  * values), a travelling border beam, live routing dots, and a row of
- * industry signal chips beneath it.
+ * clickable industry signal chips beneath it.
  */
 export function HeroVisual() {
   const reduce = useReducedMotionSafe();
@@ -50,9 +43,6 @@ export function HeroVisual() {
   return (
     <div className="relative [perspective:1400px]">
       <motion.div
-        initial={reduce ? false : { opacity: 0, y: 28, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: "spring", stiffness: 120, damping: 20, delay: 0.35 }}
         style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
@@ -74,24 +64,29 @@ export function HeroVisual() {
   );
 }
 
-/** Three industry signal chips; rendered in the hero's second row so they line up with the trust chips. */
+/** Four clickable industry signal chips; rendered in the hero's second row so users and crawlers reach every hub directly. */
 export function HeroSignals({ className = "" }: { className?: string }) {
   return (
     <div className={`${className} lg:h-full`}>
-      <motion.ul variants={strip} initial="hidden" animate="visible" className="grid gap-3 sm:grid-cols-3 lg:h-full" aria-label="Industries Westlink serves">
+      <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4 lg:h-full" aria-label="Industries Westlink serves">
         {signals.map((s) => (
-          <motion.li key={s.label} variants={chip} className="flex h-full items-center gap-2.5 rounded-2xl border border-line bg-white/90 px-3.5 py-3 shadow-card backdrop-blur">
-            <span className="relative flex h-2.5 w-2.5 flex-none">
-              <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${s.tone} opacity-50 motion-reduce:hidden`} />
-              <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${s.tone}`} />
-            </span>
-            <span>
-              <span className="block text-xs font-extrabold text-navy">{s.label}</span>
-              <span className="block text-[0.68rem] font-semibold leading-snug text-ink-muted">{s.sub}</span>
-            </span>
-          </motion.li>
+          <li key={s.label} className="h-full">
+            <Link
+              href={s.href}
+              className="group flex h-full items-center gap-2.5 rounded-2xl border border-line bg-white/90 px-3 py-3 shadow-card backdrop-blur transition-all hover:-translate-y-0.5 hover:border-teal/50 hover:shadow-card-hover"
+            >
+              <span className="relative flex h-2.5 w-2.5 flex-none">
+                <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${s.tone} opacity-50 motion-reduce:hidden`} />
+                <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${s.tone}`} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-extrabold text-navy group-hover:text-teal-700">{s.label}</span>
+                <span className="block text-[0.68rem] font-semibold leading-snug text-ink-muted">{s.sub}</span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </motion.ul>
+      </ul>
     </div>
   );
 }

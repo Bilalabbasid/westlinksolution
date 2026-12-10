@@ -13,7 +13,7 @@ export interface LandingTile {
 
 export interface LandingPage {
   slug: string;
-  /** Browser/search title (brand is appended by the layout template). */
+  /** Exact browser/search title (52–62 chars, rendered verbatim). */
   title: string;
   description: string;
   keywords: string[];
@@ -24,6 +24,15 @@ export interface LandingPage {
   chips: string[];
   /** The industry whose tab on the home page this page expands on, if any. */
   industry?: IndustryId;
+  /** Default vertical(s) pre-selected when opening the partner modal from this page. */
+  defaultVerticals: string[];
+  /** Default format pre-selected in the embedded quote form. */
+  defaultFormat: "Live transfers" | "Pay-per-call" | "Web leads" | "Not sure yet";
+  /** Optional custom CTA label on hero button (e.g. "Become a Publisher Partner"). */
+  heroCtaLabel?: string;
+  /** Optional custom heading & subheading on the inline QuickCampaignForm. */
+  quoteHeading?: string;
+  quoteSubheading?: string;
   audienceTitle: string;
   audience: string[];
   receiveTitle: string;
@@ -55,26 +64,28 @@ const scopeSteps = (what: string): LandingPage["steps"] => [
 export const landingPages: LandingPage[] = [
   {
     slug: "insurance-leads",
-    title: "Insurance Leads: Final Expense, Auto, Medicare, Health, Life & Home",
+    title: "Insurance Leads & Live Transfers for Agents | Westlink",
     description:
-      "Final expense, auto, Medicare, health, life, and home insurance leads as web leads, pay-per-call, or live transfers. Built to the criteria your agency approves.",
+      "Buy screened Medicare, T65, final expense, life, under-65 health, auto, and homeowners insurance leads via live transfers, pay-per-call, or web leads.",
     keywords: [
       "insurance leads",
       "live transfer insurance leads",
+      "medicare leads",
       "final expense leads",
-      "medicare live transfer leads",
-      "auto insurance leads",
-      "health insurance leads",
       "life insurance leads",
-      "home insurance leads",
+      "under 65 health insurance leads",
+      "homeowners insurance leads",
+      "auto insurance leads",
       "insurance lead generation company",
     ],
     eyebrow: "Insurance lead generation",
     h1: "Insurance leads and live transfers for agents who want to quote, not chase.",
     intro:
-      "Westlink Solution runs final expense, auto, Medicare, health, life, and home insurance campaigns for licensed agents and agencies across the United States. Choose web leads for your follow-up team, inbound pay-per-call for a staffed phone line, or live transfers when eligibility must be established before an agent spends time.",
+      "Westlink Solution runs Medicare (T65, Advantage & Supplement), final expense, term and whole life, under-65 health, auto, and homeowners insurance campaigns for licensed US agencies. Choose real-time web leads for your dialer, inbound pay-per-call for a staffed quote desk, or screened live transfers when eligibility must be confirmed before an agent spends time.",
     chips: ["Licensed agents and agencies", "States and products you choose", "Consent and source documented"],
     industry: "insurance",
+    defaultVerticals: ["Medicare", "Final Expense", "Life Insurance"],
+    defaultFormat: "Live transfers",
     audienceTitle: "Built for",
     audience: [
       "Independent agents and agencies writing final expense or Medicare who want screened conversations, not lists.",
@@ -119,32 +130,39 @@ export const landingPages: LandingPage[] = [
       },
     ],
     related: [
-      { label: "Live transfer leads", href: "/live-transfer-leads" },
-      { label: "Pay-per-call leads", href: "/pay-per-call-leads" },
-      { label: "Which lead format fits your team?", href: "/blog/pay-per-call-vs-live-transfers-vs-web-leads" },
+      { label: "How Does Insurance Lead Generation Work? Complete Guide", href: "/blog/how-does-insurance-lead-generation-work" },
+      { label: "Medicare Leads, T65 & Live Transfers Guide", href: "/blog/medicare-leads-guide-t65-advantage-supplement" },
+      { label: "Final Expense Live Transfer Calls Explained", href: "/blog/final-expense-live-transfer-calls-explained" },
+      { label: "ACA / Obamacare Leads & 45 CFR § 155.220 Compliance", href: "/blog/aca-health-insurance-lead-generation-and-live-transfers" },
+      { label: "Auto & Home Insurance Pay-Per-Call & Bundling Guide", href: "/blog/auto-and-home-insurance-lead-generation-pay-per-call" },
+      { label: "Lead Cost & Break-Even CPA Calculator", href: "/lead-cost-calculator" },
+      { label: "Insurance Publisher & Affiliate Partnerships", href: "/publisher-partnerships" },
     ],
     serviceType: "Insurance lead generation and live transfer campaigns",
   },
   {
     slug: "home-services-leads",
-    title: "Home Services Leads & Pay-Per-Call for HVAC, Plumbing & Roofing Contractors",
+    title: "Home Services Leads & Pay-Per-Call: HVAC, Plumbing, Roofing",
     description:
-      "Pay-per-call and web leads for HVAC, plumbing, and roofing contractors. Calls routed to your office in your service areas, during the hours you set.",
+      "Pay-per-call and web leads for HVAC, heating and cooling, plumbing, and roofing contractors. Calls routed to your office in your ZIP codes during your hours.",
     keywords: [
       "home services leads",
       "HVAC leads",
+      "HVAC pay per call",
+      "heating and cooling leads",
+      "heat pump leads",
       "plumbing leads",
       "roofing leads",
-      "pay per call home services",
       "contractor lead generation",
-      "exclusive HVAC leads",
     ],
     eyebrow: "Home services lead generation",
     h1: "Home services leads that ring your office when a homeowner needs you.",
     intro:
-      "Westlink Solution runs pay-per-call and web-lead campaigns for HVAC, plumbing, roofing, and related contractors across the United States. Urgent repairs arrive as inbound calls to your line during the hours you staff. Planned projects arrive as web leads your office can schedule.",
+      "Westlink Solution runs pay-per-call and web-lead campaigns for HVAC, heating and cooling, heat pump, plumbing, and roofing contractors across the United States. Urgent repairs arrive as inbound calls to your line during the hours you staff. Planned replacements and installations arrive as web leads your office can schedule.",
     chips: ["Service areas you define", "Routing by your hours", "Calls to your own line"],
     industry: "home-services",
+    defaultVerticals: ["Home Services", "HVAC"],
+    defaultFormat: "Pay-per-call",
     audienceTitle: "Built for",
     audience: [
       "HVAC and plumbing companies with a dispatcher or office line that can answer during business hours and emergencies.",
@@ -189,31 +207,35 @@ export const landingPages: LandingPage[] = [
       },
     ],
     related: [
+      { label: "HVAC Pay-Per-Call & Heating/Cooling Leads Guide", href: "/blog/hvac-pay-per-call-and-heating-cooling-leads" },
+      { label: "Lead Cost & Break-Even CPA Calculator", href: "/lead-cost-calculator" },
       { label: "Pay-per-call leads", href: "/pay-per-call-leads" },
-      { label: "Insurance leads", href: "/insurance-leads" },
       { label: "Which lead format fits your team?", href: "/blog/pay-per-call-vs-live-transfers-vs-web-leads" },
     ],
     serviceType: "Home services pay-per-call and lead generation campaigns",
   },
   {
     slug: "debt-settlement-leads",
-    title: "Debt Settlement & Student Loan Leads with Live Transfers",
+    title: "Debt Settlement & Student Loan Leads & Transfers | Westlink",
     description:
-      "Debt settlement and student loan leads as screened live transfers or web leads. Qualified against your debt minimum, debt types, and states before transfer.",
+      "Buy screened debt settlement and student loan leads via live transfers or web leads. Qualified against your debt minimum, debt types, and licensed US states.",
     keywords: [
       "debt settlement leads",
       "debt settlement live transfers",
       "student loan leads",
-      "debt relief lead generation",
-      "debt consolidation leads",
+      "student loan lead generation",
+      "debt relief leads",
+      "leads for debt settlement",
       "live transfer debt leads",
     ],
     eyebrow: "Debt relief lead generation",
     h1: "Debt settlement and student loan leads, screened before your enrollment team picks up.",
     intro:
-      "Westlink Solution runs debt settlement and student loan campaigns for debt relief companies across the United States. Because enrollment depends on the amount and type of debt, most partners choose live transfers: a campaign agent establishes the basics, then warm-transfers the call to your enrollment specialist.",
+      "Westlink Solution runs debt settlement and student loan lead generation campaigns for US debt relief and borrower-assistance firms. Because enrollment depends on total unsecured debt, loan type, and state licensing, most partners start with screened live transfers so your specialists speak with qualified consumers from minute one.",
     chips: ["Debt minimum you set", "Eligible debt types screened", "States you are licensed in"],
     industry: "finance-insurance",
+    defaultVerticals: ["Debt Settlement", "Student Loans"],
+    defaultFormat: "Live transfers",
     audienceTitle: "Built for",
     audience: [
       "Debt settlement companies with enrollment specialists who can take a transfer immediately.",
@@ -256,32 +278,37 @@ export const landingPages: LandingPage[] = [
       },
     ],
     related: [
+      { label: "Debt Settlement & Student Loan Live Transfers Guide", href: "/blog/debt-settlement-and-student-loan-live-transfers" },
+      { label: "TCPA Consent Rules for Lead Buyers (2026)", href: "/blog/tcpa-consent-for-lead-buyers-2026" },
+      { label: "Lead Cost & Break-Even CPA Calculator", href: "/lead-cost-calculator" },
       { label: "Live transfer leads", href: "/live-transfer-leads" },
       { label: "Legal intake leads", href: "/legal-intake-leads" },
-      { label: "Which lead format fits your team?", href: "/blog/pay-per-call-vs-live-transfers-vs-web-leads" },
     ],
     serviceType: "Debt settlement and student loan live transfer campaigns",
   },
   {
     slug: "legal-intake-leads",
-    title: "Legal Intake Leads: MVA, SSDI & Mass Tort Calls for Law Firms",
+    title: "Legal Intake Leads: MVA, SSDI & Mass Tort Calls | Westlink",
     description:
-      "MVA, SSDI, and mass tort intake as screened live transfers or pay-per-call. Consistent intake questions, recorded calls, and criteria your firm approves.",
+      "MVA leads for attorneys, SSDI disability transfers, and mass tort intake calls. Consistent screening questions, call recordings, and criteria your firm approves.",
     keywords: [
       "MVA leads",
+      "MVA leads for attorneys",
       "motor vehicle accident leads",
       "SSDI leads",
       "mass tort leads",
-      "legal intake calls",
+      "mass tort intake call center",
       "pay per call legal leads",
       "personal injury leads",
     ],
     eyebrow: "Legal intake lead generation",
     h1: "Legal intake calls with the same questions asked every time.",
     intro:
-      "Westlink Solution runs motor vehicle accident, Social Security Disability, and mass tort intake campaigns for law firms and intake centers across the United States. Prospects reach your intake desk as screened live transfers or inbound calls, with the qualifying questions agreed up front and a record of what was asked.",
+      "Westlink Solution runs motor vehicle accident (MVA), Social Security Disability (SSDI), and mass tort intake campaigns for US personal injury law firms and legal intake centers. Prospects reach your desk as screened live transfers or pay-per-call inbound calls with your exact case criteria asked consistently and recorded.",
     chips: ["Intake criteria you approve", "Screened before transfer", "States and case types you take"],
     industry: "legal-insurance",
+    defaultVerticals: ["MVA", "SSDI", "Torts"],
+    defaultFormat: "Live transfers",
     audienceTitle: "Built for",
     audience: [
       "Personal injury firms with an intake desk that can take motor vehicle accident calls during set hours.",
@@ -325,30 +352,33 @@ export const landingPages: LandingPage[] = [
       },
     ],
     related: [
+      { label: "MVA Leads for Attorneys: Intake & Format Guide", href: "/blog/mva-leads-for-attorneys-intake-guide" },
+      { label: "Lead Cost & Break-Even CPA Calculator", href: "/lead-cost-calculator" },
       { label: "Live transfer leads", href: "/live-transfer-leads" },
-      { label: "Debt settlement leads", href: "/debt-settlement-leads" },
-      { label: "Which lead format fits your team?", href: "/blog/pay-per-call-vs-live-transfers-vs-web-leads" },
+      { label: "Pay-per-call leads", href: "/pay-per-call-leads" },
     ],
     serviceType: "Legal intake live transfer and pay-per-call campaigns",
   },
   {
     slug: "pay-per-call-leads",
-    title: "Pay-Per-Call Lead Generation: Inbound Calls Routed to Your Team",
+    title: "Pay-Per-Call Leads: HVAC, Insurance & MVA Calls | Westlink",
     description:
-      "Pay-per-call campaigns for insurance, home services, debt relief, and legal intake. Prospects call a tracked number and reach your line during your hours.",
+      "Inbound pay-per-call campaigns for HVAC, plumbing, roofing, auto & Medicare insurance, and MVA legal intake. Routed live during your hours with duration rules.",
     keywords: [
       "pay per call leads",
       "pay per call lead generation",
       "inbound call leads",
-      "pay per call marketing",
+      "hvac pay per call",
+      "pay per call motor vehicle accident leads",
       "pay per call insurance leads",
-      "pay per call home services",
     ],
     eyebrow: "Pay-per-call campaigns",
     h1: "Pay-per-call leads: the prospect dials, your team answers.",
     intro:
-      "In a pay-per-call campaign, prospects who match your criteria see a tracked number and call it. The call is routed to your line during the hours you set, and you pay for calls that meet the duration and criteria rules written into your specification. It suits products where the first conversation can finish the job.",
+      "In a pay-per-call campaign, high-intent US prospects see a tracked number and call directly. Calls route to your line during the exact hours and concurrency caps you set, and you pay only for calls meeting the duration threshold and territory criteria written into your campaign specification.",
     chips: ["Routing by your hours", "Duration and criteria rules in writing", "Concurrency caps you set"],
+    defaultVerticals: ["HVAC", "Auto Insurance", "MVA"],
+    defaultFormat: "Pay-per-call",
     audienceTitle: "Pay-per-call works when",
     audience: [
       "Someone trained can answer your line during campaign hours, including the hours prospects tend to call.",
@@ -393,30 +423,34 @@ export const landingPages: LandingPage[] = [
       },
     ],
     related: [
-      { label: "Live transfer leads", href: "/live-transfer-leads" },
-      { label: "Home services leads", href: "/home-services-leads" },
-      { label: "Which lead format fits your team?", href: "/blog/pay-per-call-vs-live-transfers-vs-web-leads" },
+      { label: "Warm Transfers vs. Cold Transfers & Call Qualification", href: "/blog/warm-transfers-vs-cold-transfers-insurance-calls" },
+      { label: "HVAC Pay-Per-Call & Heating/Cooling Leads Guide", href: "/blog/hvac-pay-per-call-and-heating-cooling-leads" },
+      { label: "Auto & Home Insurance Pay-Per-Call Guide", href: "/blog/auto-and-home-insurance-lead-generation-pay-per-call" },
+      { label: "Lead Cost & Break-Even CPA Calculator", href: "/lead-cost-calculator" },
+      { label: "Publisher & Affiliate Partnerships", href: "/publisher-partnerships" },
     ],
     serviceType: "Pay-per-call lead generation campaigns",
   },
   {
     slug: "live-transfer-leads",
-    title: "Live Transfer Leads: Screened Prospects Handed to Your Closers",
+    title: "Live Transfer Leads: Medicare, Life, MVA & Debt | Westlink",
     description:
-      "Live transfer leads for insurance, debt settlement, student loans, and legal intake. Screened with your questions, then warm-transferred to your rep.",
+      "Warm live transfer leads for Medicare, final expense, term life, debt settlement, student loans, and MVA/SSDI intake. Screened with your script before hand-off.",
     keywords: [
       "live transfer leads",
-      "live transfer insurance leads",
-      "live transfer debt settlement leads",
-      "warm transfer leads",
       "medicare live transfers",
       "final expense live transfers",
+      "debt settlement live transfers",
+      "warm transfer leads",
+      "live transfer insurance leads",
     ],
     eyebrow: "Live transfer campaigns",
     h1: "Live transfer leads: qualified first, then handed to your rep.",
     intro:
-      "A live transfer starts with a campaign agent who reaches the prospect, asks the screening questions you approved, and then warm-transfers the call to your representative with a short introduction. It costs more per contact than a web lead, and the conversation your rep inherits has already cleared the basic hurdles.",
+      "A live transfer starts with a campaign agent who reaches the prospect, asks the screening questions you approved, and warm-transfers the call to your closer with a live introduction. Every transfer clears your eligibility gates before taking a minute of your licensed rep's time.",
     chips: ["Your screening script", "Warm hand-off with context", "Rejection rules in writing"],
+    defaultVerticals: ["Medicare", "Final Expense", "Debt Settlement"],
+    defaultFormat: "Live transfers",
     audienceTitle: "Live transfers work when",
     audience: [
       "Several facts must be true before a conversation is worth your rep's time: age, eligibility window, debt amount, case facts.",
@@ -461,11 +495,103 @@ export const landingPages: LandingPage[] = [
       },
     ],
     related: [
-      { label: "Pay-per-call leads", href: "/pay-per-call-leads" },
-      { label: "Insurance leads", href: "/insurance-leads" },
-      { label: "Debt settlement leads", href: "/debt-settlement-leads" },
+      { label: "Warm Transfers vs. Cold Transfers & Call Qualification", href: "/blog/warm-transfers-vs-cold-transfers-insurance-calls" },
+      { label: "Final Expense Live Transfer Calls Explained", href: "/blog/final-expense-live-transfer-calls-explained" },
+      { label: "Medicare Leads, T65 & Live Transfers Guide", href: "/blog/medicare-leads-guide-t65-advantage-supplement" },
+      { label: "ACA / Obamacare Live Transfer Calls & Compliance", href: "/blog/aca-health-insurance-lead-generation-and-live-transfers" },
+      { label: "Lead Cost & Break-Even CPA Calculator", href: "/lead-cost-calculator" },
     ],
     serviceType: "Live transfer lead generation campaigns",
+  },
+  {
+    slug: "publisher-partnerships",
+    title: "Insurance Publisher & Affiliate Partnerships | Westlink",
+    description:
+      "Partner directly with Westlink Solution to monetize compliant US insurance calls, live transfers, and real-time leads across Medicare, Final Expense, ACA & Auto.",
+    keywords: [
+      "insurance publisher partnerships",
+      "insurance affiliate marketing",
+      "pay per call insurance affiliate program",
+      "sell insurance leads direct to buyers",
+      "monetize insurance traffic",
+      "insurance call traffic partners",
+      "insurance lead buyers",
+    ],
+    eyebrow: "Publisher & affiliate partnerships",
+    h1: "Monetize US insurance calls and leads with transparent rules.",
+    intro:
+      "Westlink Solution works with vetted US insurance publishers, pay-per-call affiliates, media buyers, and compliant call centers driving high-intent consumers across Medicare, Final Expense, ACA/Health, Auto, Home, Life, and Mortgage Protection. You get written duration thresholds, clear compliance requirements, direct buyer feedback, and consistent reconciliation.",
+    chips: ["Inbound calls, transfers & web leads", "Written payout & duration rules", "Direct compliance & buyer feedback"],
+    defaultVerticals: ["Medicare", "Final Expense", "ACA", "Auto Insurance"],
+    defaultFormat: "Pay-per-call",
+    heroCtaLabel: "Become a Publisher Partner",
+    quoteHeading: "Apply to become a Westlink publisher partner.",
+    quoteSubheading:
+      "Tell us your primary traffic channels (SEO, paid search, social, native, or call center), verticals, and estimated daily call or lead volume. A partner manager will review compliance specs and buyer caps with you directly.",
+    audienceTitle: "Built for vetted traffic partners",
+    audience: [
+      "Pay-per-call affiliates and media buyers running compliant Google, Bing, social, or native US insurance campaigns.",
+      "SEO insurance content publishers looking to monetize high-intent organic readers through tracked inbound calls or real-time quote forms.",
+      "Compliant US call centers and BPOs delivering warm-screened transfers with verified TCPA, CMS TPMO, and recording documentation.",
+    ],
+    receiveTitle: "What publisher partners get",
+    receive: [
+      "Written offer terms before you send traffic: billable call duration, buffer rules, operating hours, state footprints, and concurrency caps.",
+      "Real-time disposition and buyer quality feedback so you can optimize keywords, placements, and scripts instead of guessing why calls paused.",
+      "Clear compliance specifications covering TCPA consent records, CMS TPMO disclosures, and ACA 45 CFR § 155.220 requirements.",
+      "A named partnerships manager for testing new verticals, raising daily caps, and keeping reconciliation transparent.",
+    ],
+    tilesTitle: "High-demand US insurance verticals for publishers",
+    tiles: [
+      { name: "Medicare & T65 calls", summary: "Year-round Turning 65 and peak AEP/OEP inbound calls and compliant transfers.", icon: "medicare" },
+      { name: "Final expense transfers", summary: "Senior burial protection calls and real-time leads during daytime hours.", icon: "final-expense" },
+      { name: "ACA / Under-65 health", summary: "Open Enrollment and Special Enrollment Period inbound calls and web leads.", icon: "health" },
+      { name: "Auto, home & life", summary: "High-intent quote calls and exclusive web leads across licensed US states.", icon: "auto" },
+    ],
+    steps: [
+      {
+        title: "Share your traffic sources & compliance stack",
+        body: "Tell us which channels you run (search, SEO, social, native, or call center), the insurance verticals you specialize in, and how you document consumer consent.",
+      },
+      {
+        title: "Align on offer terms & test caps",
+        body: "We confirm accepted states, routing hours, billable duration thresholds, compliance disclosures, and a test cap in writing before you route a single call or lead.",
+      },
+      {
+        title: "Review quality & scale daily caps",
+        body: "During the test window we share buyer disposition feedback on contact quality and conversion so clean traffic scales smoothly into higher daily caps.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What traffic sources does Westlink accept from insurance publishers?",
+        answer:
+          "We work with transparent, policy-compliant search (Google/Bing), organic SEO, native, social, display, and vetted call-center transfer partners. Incentivized traffic, misleading government/carrier impersonation, and undocumented consent chains are strictly prohibited.",
+      },
+      {
+        question: "Do you require TrustedForm, Jornaya, or call recordings from publishers?",
+        answer:
+          "Compliance documentation depends on the vertical and format. For web leads we require verifiable timestamped consent records (and third-party session certificates where specified); for Medicare and ACA calls we verify CMS-required disclosures and recording retention before launch.",
+      },
+      {
+        question: "How are billable calls and duration thresholds defined?",
+        answer:
+          "Every campaign specifies the exact billable call duration, operating hours, approved states, duplicate window, and concurrency cap in writing before testing starts so there are no surprise clawbacks.",
+      },
+      {
+        question: "Can publishers run both pay-per-call and real-time web lead campaigns?",
+        answer:
+          "Yes. Many traffic partners monetize urgent phone intent through tracked inbound calls while routing form submissions into real-time API/webhook campaigns under separate specs.",
+      },
+    ],
+    related: [
+      { label: "How to Become an Insurance Lead Generation Publisher", href: "/blog/how-to-become-an-insurance-lead-generation-publisher" },
+      { label: "Direct Insurance Buyers vs. Lead Networks: Publisher Guide", href: "/blog/direct-insurance-buyers-vs-lead-networks" },
+      { label: "TCPA Consent Rules 2026 (FCC 26-67) & Required Records", href: "/blog/tcpa-consent-for-lead-buyers-2026" },
+      { label: "How to Generate Compliant Medicare Leads (CMS TPMO)", href: "/blog/how-to-generate-compliant-medicare-leads" },
+      { label: "Pay-per-call campaigns", href: "/pay-per-call-leads" },
+    ],
+    serviceType: "Insurance publisher and affiliate partnership programs",
   },
 ];
 
@@ -481,4 +607,5 @@ export const landingNav: Array<{ label: string; href: string; industry?: Industr
   { label: "Legal intake leads", href: "/legal-intake-leads", industry: "legal-insurance" },
   { label: "Pay-per-call leads", href: "/pay-per-call-leads" },
   { label: "Live transfer leads", href: "/live-transfer-leads" },
+  { label: "Publisher partnerships", href: "/publisher-partnerships" },
 ];

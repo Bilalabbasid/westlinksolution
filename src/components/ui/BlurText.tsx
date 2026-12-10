@@ -58,9 +58,9 @@ export function BlurText({
             <motion.span
               key={i}
               className="inline-block will-change-transform"
-              initial={{ filter: "blur(12px)", opacity: 0, y: fromY }}
-              animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: (startDelay + i * delay) / 1000, ease: [0.2, 0.7, 0.2, 1] }}
+              initial={{ opacity: 0.92, y: fromY * 0.35 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: (startDelay + i * delay) / 1000, ease: [0.2, 0.7, 0.2, 1] }}
             >
               {inner}
             </motion.span>

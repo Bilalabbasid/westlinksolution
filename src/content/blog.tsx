@@ -1,10 +1,22 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { InlineCta } from "@/components/blog/InlineCta";
+import { LeadCostCalculator } from "@/components/tools/LeadCostCalculator";
 import { blogSlugs } from "./blog-slugs";
+import { insurancePillarPosts } from "./blog-insurance-pillars";
+import { publisherAndCallPosts } from "./blog-publishers-and-calls";
+import { verticalGuidePosts } from "./blog-vertical-guides";
 
 export interface BlogPost {
   slug: string;
+  /** Optional concise 50–62 char <title> rendered verbatim for strong SERP CTR. */
+  seoTitle?: string;
+  /** Campaign label used by the embedded QuickCampaignForm at the end of the post. */
+  campaignLabel?: string;
+  /** Preferred default format in the embedded QuickCampaignForm. */
+  defaultFormat?: "Live transfers" | "Pay-per-call" | "Web leads" | "Not sure yet";
+  /** Optional default verticals pre-selected in the partner application modal. */
+  verticals?: string[];
   title: string;
   /** One or two sentences used for the card, meta description, and share text. */
   description: string;
@@ -28,9 +40,11 @@ export function formatPostDate(iso: string): string {
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
-export const posts: BlogPost[] = [
+const corePosts: BlogPost[] = [
   {
     slug: "how-to-vet-a-lead-generation-company",
+    seoTitle: "How to Vet a Lead Generation Company: 12 Questions",
+    campaignLabel: "Custom lead campaign",
     title: "How to vet a lead generation company: 12 questions to ask before you buy leads or calls",
     description:
       "A buyer's checklist for choosing a lead vendor: 12 questions on sourcing, consent, screening, billing, and returns, and the answers that should worry you.",
@@ -180,12 +194,14 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-much-can-you-pay-per-lead",
+    seoTitle: "How Much to Pay Per Lead? CPA & Break-Even Calculator",
+    campaignLabel: "Custom lead campaign",
     title: "How much can you afford to pay per lead? The cost-per-acquisition math for lead and call buyers",
     description:
-      "A simple way to work out the most you can pay per lead, call, or live transfer before a campaign loses money, with a worked example and the levers that change the answer.",
+      "A simple way to work out the most you can pay per lead, call, or live transfer before a campaign loses money, with an interactive calculator and worked examples.",
     category: "Economics",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-11-07",
+    updatedAt: "2026-12-11",
     readingMinutes: 8,
     keywords: [
       "how much to pay per lead",
@@ -300,6 +316,12 @@ export const posts: BlogPost[] = [
           the lead arrives.
         </p>
 
+        <LeadCostCalculator compact />
+        <p>
+          Need a shareable standalone version with vertical presets? Open our{" "}
+          <Link href="/lead-cost-calculator">full Lead Cost &amp; Break-Even CPA Calculator</Link>.
+        </p>
+
         <InlineCta
           title="Send us your three numbers"
           body="Tell us your value per sale, your contact rate, and your close rate. We will tell you which format we would test first for your team and why, before any pricing conversation."
@@ -351,15 +373,19 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "tcpa-consent-for-lead-buyers-2026",
-    title: "TCPA consent for lead buyers in 2026: what changed and what to still check",
+    seoTitle: "TCPA Consent Rules 2026 for Lead Buyers & Call Centers",
+    campaignLabel: "Compliant lead campaign",
+    title: "TCPA consent for lead buyers in 2026: required records, call center rules & what changed",
     description:
-      "The one-to-one consent rule was vacated and repealed, but lead buyers still carry consent risk. What to ask your vendor and what to keep on your side.",
+      "What TCPA consent records lead buyers should require from lead sellers in 2026, call center revocation rules, and what changed after the one-to-one rule vacatur.",
     category: "Compliance",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-11-07",
-    readingMinutes: 8,
+    updatedAt: "2026-12-11",
+    readingMinutes: 9,
     keywords: [
       "TCPA consent lead buyers",
+      "call center tcpa rules 2026 lead generation",
+      "what tcpa consent records should a lead buyer require",
       "one to one consent rule vacated",
       "TCPA compliance for insurance agents",
       "prior express written consent leads",
@@ -367,10 +393,10 @@ export const posts: BlogPost[] = [
       "TCPA revocation of consent",
     ],
     takeaways: [
-      "The FCC's one-to-one consent rule never took effect: a federal appeals court vacated it in January 2025 and the FCC later removed it.",
-      "Prior express written consent is still required for many marketing calls and texts. The vacatur removed one extra requirement, not the underlying one.",
-      "Opt-out rules that took effect in April 2025 still apply, and state telemarketing laws can be stricter than federal law.",
-      "Ask for a consent record with every lead and keep your own opt-out process tight.",
+      "The FCC's one-to-one consent rule never took effect (vacated in January 2025), but CMS's separate TPMO 1:1 data-sharing consent rule STILL applies to Medicare Advantage & Part D.",
+      "FCC 26-67 took effect November 25, 2026, replacing the old broad 'revoke all' mandate: informational opt-outs may be category-specific, marketing opt-outs still stop all marketing, and callers may designate an exclusive opt-out method.",
+      "Under the amended FTC Telemarketing Sales Rule (TSR), telemarketing and consent records must be retained for 5 years, and B2B telemarketing is no longer exempt from misrepresentation rules.",
+      "Require all six consent record fields with every lead and confirm your exact retention rules with counsel (5 years FTC TSR; up to 10 years for CMS Medicare enrollment & ACA 45 CFR § 155.220).",
     ],
     body: () => (
       <>
@@ -386,6 +412,49 @@ export const posts: BlogPost[] = [
           summarizes what changed, what did not, and the practical checks that protect you whichever way the rules move
           next.
         </p>
+
+        <h2>What TCPA consent records should a lead buyer require from lead sellers in 2026?</h2>
+        <p>
+          Whether you run an insurance agency, debt relief floor, home-services office, or outbound call center, you
+          should be able to produce proof of consent for every lead you dial or text. Require these six fields from
+          every lead seller before buying volume:
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Required consent record</th>
+                <th scope="col">Why buyers &amp; call centers need it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Timestamp (UTC) &amp; IP address</th>
+                <td>Proves exactly when the consumer submitted the request prior to your first dial or SMS</td>
+              </tr>
+              <tr>
+                <th scope="row">Source URL or call script ID</th>
+                <td>Identifies the exact landing page, form, or inbound IVR where consent was captured</td>
+              </tr>
+              <tr>
+                <th scope="row">Exact consent disclosure text</th>
+                <td>Captures the verbatim TCPA disclosure shown to the consumer at submission (versioned)</td>
+              </tr>
+              <tr>
+                <th scope="row">Third-party session certificate</th>
+                <td>Independent replay/audit token (such as TrustedForm or Jornaya) tied to that specific form session</td>
+              </tr>
+              <tr>
+                <th scope="row">Channel &amp; seller scope</th>
+                <td>Confirms whether calls, prerecorded messages, and texts were authorized and how sellers were disclosed</td>
+              </tr>
+              <tr>
+                <th scope="row">Opt-out &amp; DNC scrub log</th>
+                <td>Documents National DNC / internal DNC checks and how revocation requests sync between vendor and buyer</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2>What happened to the one-to-one consent rule</h2>
         <p>
@@ -414,13 +483,38 @@ export const posts: BlogPost[] = [
           complain and far easier to defend if they do.
         </p>
 
-        <h2>Opt-outs: the rule that did take effect</h2>
+        <h2>Call center TCPA rules in 2026: FCC 26-67 revocation overhaul (effective Nov 25, 2026)</h2>
         <p>
-          Separate FCC rules on revoking consent took effect on April 11, 2025. Consumers can revoke consent by any
-          reasonable means, and callers must honor the request promptly, within a short fixed window. A related provision,
-          often called “revoke all,” which would make one opt-out apply across a caller’s messages, has been delayed and
-          revised by the FCC since then. Check its current status with counsel, but build your process as if every opt-out
-          must be honored quickly and everywhere it reasonably applies.
+          For nearly two years, call centers worried about the FCC’s broad “revoke all” rule (originally scheduled for
+          April 2026 and delayed to January 31, 2027). On September 30, 2026, the FCC replaced that delayed framework
+          with Report and Order <strong>FCC 26-67</strong>, which took effect on <strong>November 25, 2026</strong>:
+        </p>
+        <ul>
+          <li>
+            <strong>Informational vs. marketing opt-outs separated:</strong> Opting out of one informational message
+            category no longer automatically kills consent for unrelated informational categories. However, opting out
+            of a promotional or telemarketing message still revokes consent for all marketing and advertising messages
+            from that caller.
+          </li>
+          <li>
+            <strong>Exclusive opt-out methods permitted:</strong> Callers may clearly and conspicuously designate an
+            exclusive revocation channel (such as standardized SMS keywords like “STOP,” an automated menu option, or a
+            designated web/phone opt-out), reducing ambiguity from unmonitored channels.
+          </li>
+          <li>
+            <strong>Processing timeframe under review:</strong> Honor revocations promptly within the current 10
+            business-day maximum (and immediately for automated SMS keywords). An attached FCC Further Notice is
+            evaluating shortening that ceiling to 7 business days — confirm current status with counsel.
+          </li>
+        </ul>
+
+        <h2>FTC Telemarketing Sales Rule (TSR): 5-year recordkeeping &amp; B2B rules</h2>
+        <p>
+          Alongside FCC TCPA rules, the FTC’s amended Telemarketing Sales Rule extended mandatory recordkeeping from 2
+          years to <strong>5 years</strong> (covering call logs, scripts, ad creatives, DNC access logs, and verifiable
+          consumer consent proof) and removed the blanket exemption shielding <strong>B2B telemarketing</strong> from
+          deceptive misrepresentation rules. Every lead buyer and publisher should archive consent proof and scripts
+          for at least five years — and up to ten years where CMS rules apply.
         </p>
 
         <InlineCta
@@ -467,12 +561,16 @@ export const posts: BlogPost[] = [
           <li>Train anyone who dials to recognize and record an opt-out, however it is phrased.</li>
         </ul>
 
-        <h2>Vertical-specific rules on top</h2>
+        <h2>Vertical-specific rules on top (Medicare TPMO, ACA 45 CFR § 155.220, Debt &amp; Legal)</h2>
         <p>
-          Some products carry their own marketing rules in addition to telemarketing law. Medicare marketing is governed
-          by CMS requirements, debt relief telemarketing has its own federal rules and state licensing, and legal intake
-          is shaped by state bar advertising and solicitation rules. Our product pages for{" "}
+          Regulated verticals carry stricter federal rules beyond TCPA. Medicare Advantage and Part D remain governed by
+          separate CMS TPMO 1:1 data-sharing consent and 6-year/10-year call recording retention (see our{" "}
+          <Link href="/blog/how-to-generate-compliant-medicare-leads">CMS Medicare lead compliance guide</Link>), ACA
+          Marketplace enrollments require 10-year active consumer consent documentation under 45 CFR § 155.220 (see our{" "}
+          <Link href="/blog/aca-health-insurance-lead-generation-and-live-transfers">ACA lead compliance guide</Link>),
+          and debt relief and legal intake carry TSR and state bar advertising rules. Our product pages for{" "}
           <Link href="/insurance-leads/medicare-leads">Medicare</Link>,{" "}
+          <Link href="/insurance-leads/health-insurance-leads">ACA &amp; Under-65 health</Link>,{" "}
           <Link href="/debt-settlement-leads/debt-settlement-live-transfers">debt settlement</Link>, and{" "}
           <Link href="/legal-intake-leads/mva-leads">MVA intake</Link> list the items we ask partners to confirm with
           counsel before launch.
@@ -489,6 +587,8 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "pay-per-call-vs-live-transfers-vs-web-leads",
+    seoTitle: "Pay-Per-Call vs. Live Transfers vs. Web Leads | Westlink",
+    campaignLabel: "Lead & call campaign",
     title: "Pay-per-call, live transfers, or web leads: which lead format fits your sales team?",
     description:
       "The three ways buyers reach a sales team through a lead campaign, what each one asks of your staff, and a five-question checklist for choosing the right format for insurance, home services, debt relief, and legal intake.",
@@ -726,6 +826,8 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "exclusive-vs-shared-leads",
+    seoTitle: "Exclusive vs. Shared Leads: What Changes for Sales Teams",
+    campaignLabel: "Exclusive or scoped leads",
     title: "Exclusive vs shared leads: what actually changes for your sales team",
     description:
       "Exclusive leads cost more and shared leads convert less, but the real difference is operational. Here is what changes in follow-up, pricing, and campaign rules, and how to decide which one your team should buy.",
@@ -829,6 +931,8 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "speed-to-lead-first-five-minutes",
+    seoTitle: "Speed to Lead: First Five Minutes Follow-Up Playbook",
+    campaignLabel: "Real-time leads",
     title: "Speed to lead: why the first five minutes decide most campaigns",
     description:
       "Most lead campaigns are judged on the vendor and won or lost on the callback. A practical plan for the first five minutes after a lead arrives, for insurance agencies, contractors, and intake desks.",
@@ -919,6 +1023,13 @@ export const posts: BlogPost[] = [
       </>
     ),
   },
+];
+
+export const posts: BlogPost[] = [
+  ...insurancePillarPosts,
+  ...publisherAndCallPosts,
+  ...verticalGuidePosts,
+  ...corePosts,
 ];
 
 // Fail the build if the proxy's slug list drifts from the posts above.

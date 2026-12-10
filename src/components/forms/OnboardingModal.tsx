@@ -17,6 +17,7 @@ import { useToast } from "@/components/ui/Toaster";
 
 interface OnboardingModalProps {
   onClose: () => void;
+  initialVerticals?: string[];
 }
 
 interface FormValues {
@@ -75,14 +76,14 @@ function randomKey(): string {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
 
-export function OnboardingModal({ onClose }: OnboardingModalProps) {
+export function OnboardingModal({ onClose, initialVerticals = [] }: OnboardingModalProps) {
   const { toast } = useToast();
   const reduce = useReducedMotionSafe();
   const titleId = useId();
   const descId = useId();
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState<1 | 2>(1);
-  const [values, setValues] = useState<FormValues>(initialValues);
+  const [values, setValues] = useState<FormValues>(() => ({ ...initialValues, verticals: initialVerticals }));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [phase, setPhase] = useState<Phase>("form");
   const [serverMessage, setServerMessage] = useState<string>("");
@@ -456,41 +457,43 @@ export function OnboardingModal({ onClose }: OnboardingModalProps) {
                     />
                   </div>
 
-                  <fieldset className="sm:col-span-2" aria-describedby={errors.accountManager ? "accountManager-error" : undefined}>
-                    <legend className="mb-1.5 text-sm font-bold text-navy">
-                      Account manager
-                      <span className="ml-1 text-teal-700" aria-hidden="true">
-                        *
-                      </span>
-                    </legend>
-                    <p className="mb-2 text-xs text-ink-muted">If someone at Westlink has already been in touch, choose them here.</p>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {siteConfig.accountManagers.map((m) => (
-                        <label
-                          key={m.id}
-                          className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal ${
-                            values.accountManager === m.id ? "border-teal bg-teal-50 text-teal-700" : "border-line-strong bg-white text-navy hover:border-teal"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="accountManager"
-                            value={m.id}
-                            checked={values.accountManager === m.id}
-                            onChange={() => update({ accountManager: m.id })}
-                            className="h-4 w-4 accent-teal"
-                            disabled={phase === "submitting"}
-                          />
-                          {m.name}
-                        </label>
-                      ))}
-                    </div>
-                    {errors.accountManager ? (
-                      <p id="accountManager-error" className="mt-1.5 text-sm font-semibold text-danger" role="alert">
-                        {errors.accountManager}
-                      </p>
-                    ) : null}
-                  </fieldset>
+                  {siteConfig.accountManagers.length > 1 ? (
+                    <fieldset className="sm:col-span-2" aria-describedby={errors.accountManager ? "accountManager-error" : undefined}>
+                      <legend className="mb-1.5 text-sm font-bold text-navy">
+                        Account manager
+                        <span className="ml-1 text-teal-700" aria-hidden="true">
+                          *
+                        </span>
+                      </legend>
+                      <p className="mb-2 text-xs text-ink-muted">If someone at Westlink has already been in touch, choose them here.</p>
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {siteConfig.accountManagers.map((m) => (
+                          <label
+                            key={m.id}
+                            className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal ${
+                              values.accountManager === m.id ? "border-teal bg-teal-50 text-teal-700" : "border-line-strong bg-white text-navy hover:border-teal"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="accountManager"
+                              value={m.id}
+                              checked={values.accountManager === m.id}
+                              onChange={() => update({ accountManager: m.id })}
+                              className="h-4 w-4 accent-teal"
+                              disabled={phase === "submitting"}
+                            />
+                            {m.name}
+                          </label>
+                        ))}
+                      </div>
+                      {errors.accountManager ? (
+                        <p id="accountManager-error" className="mt-1.5 text-sm font-semibold text-danger" role="alert">
+                          {errors.accountManager}
+                        </p>
+                      ) : null}
+                    </fieldset>
+                  ) : null}
 
                   <div className="space-y-3 rounded-xl border border-line bg-canvas p-4 sm:col-span-2">
                     <CheckboxField

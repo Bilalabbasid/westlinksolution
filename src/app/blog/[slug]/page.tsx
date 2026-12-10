@@ -6,6 +6,7 @@ import { formatPostDate, getPost, getPosts } from "@/content/blog";
 import { AnimatedGridPattern } from "@/components/ui/AnimatedGridPattern";
 import { LegalToc } from "@/components/layout/LegalToc";
 import { OpenOnboardingButton } from "@/components/forms/OpenOnboardingButton";
+import { QuickCampaignForm } from "@/components/forms/QuickCampaignForm";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { CtaBand } from "@/components/home/CtaBand";
 
@@ -21,14 +22,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return { title: "Article not found" };
+  const fullTitle = post.seoTitle
+    ? post.seoTitle.includes(siteConfig.shortName)
+      ? post.seoTitle
+      : `${post.seoTitle} | ${siteConfig.shortName}`
+    : post.title;
   return {
-    title: post.title,
+    title: post.seoTitle ? { absolute: fullTitle } : post.title,
     description: metaDescription(post.description),
     keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
+      title: post.seoTitle ?? post.title,
       description: metaDescription(post.description),
       url: `/blog/${post.slug}`,
       publishedTime: `${post.publishedAt}T00:00:00Z`,
@@ -69,7 +75,7 @@ function structuredData(slug: string) {
           "@type": "Organization",
           "@id": `${siteUrl}/#organization`,
           name: siteConfig.brandName,
-          logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+          logo: { "@type": "ImageObject", url: `${siteUrl}/apple-icon`, width: 180, height: 180 },
         },
         isPartOf: { "@type": "Blog", "@id": `${siteUrl}/blog#blog`, name: `${siteConfig.brandName} Blog` },
       },
@@ -99,12 +105,18 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const post = getPost(slug);
   if (!post) notFound();
 
-  const others = getPosts().filter((p) => p.slug !== post.slug).slice(0, 3);
+  const allOther = getPosts().filter((p) => p.slug !== post.slug);
+  const sameCategory = allOther.filter((p) => p.category === post.category);
+  const differentCategory = allOther.filter((p) => p.category !== post.category);
+  const others = [...sameCategory, ...differentCategory].slice(0, 6);
   const Body = post.body;
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(post.slug)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(post.slug)).replace(/</g, "\\u003c") }}
+      />
       <article>
         <header className="relative overflow-hidden border-b border-line bg-white">
           <AnimatedGridPattern numSquares={18} maxOpacity={0.16} className="[mask-image:radial-gradient(600px_circle_at_80%_40%,white,transparent)]" />
@@ -171,13 +183,13 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 would start with and why, with no obligation.
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <OpenOnboardingButton className="justify-center">
-                  {siteConfig.cta.primary}
+                <ButtonLink href="#request-quote" variant="primary" className="justify-center">
+                  Request a campaign quote
                   <ArrowIcon className="h-4 w-4" />
-                </OpenOnboardingButton>
-                <ButtonLink href="/#contact" variant="secondary" className="justify-center">
-                  {siteConfig.cta.contact}
                 </ButtonLink>
+                <OpenOnboardingButton variant="secondary" verticals={post.verticals} className="justify-center">
+                  {siteConfig.cta.primary}
+                </OpenOnboardingButton>
               </div>
             </div>
           </div>
@@ -189,8 +201,13 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           </aside>
         </div>
 
+        <QuickCampaignForm
+          campaignLabel={post.campaignLabel ?? "Lead campaign"}
+          defaultFormat={post.defaultFormat ?? "Live transfers"}
+        />
+
         {others.length > 0 ? (
-          <section className="container-x pb-12 sm:pb-16" aria-labelledby="more-posts">
+          <section className="container-x py-12 sm:py-16" aria-labelledby="more-posts">
             <h2 id="more-posts" className="text-xl font-extrabold tracking-tight text-navy">
               More guides
             </h2>

@@ -16,7 +16,7 @@ export function HeroCta() {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
       <motion.div {...gesture} transition={{ type: "spring", stiffness: 400, damping: 22 }} className="w-full sm:w-auto">
-        <ShimmerButton onClick={open} aria-haspopup="dialog" className="w-full sm:w-auto">
+        <ShimmerButton onClick={() => open()} aria-haspopup="dialog" className="w-full sm:w-auto">
           {siteConfig.cta.primary}
           <ArrowIcon className="h-5 w-5" />
         </ShimmerButton>

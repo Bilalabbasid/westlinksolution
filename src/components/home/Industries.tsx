@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useEffect, useId, useRef, useState } from "react";
 import { landingNav } from "@/content/landing";
@@ -116,95 +116,129 @@ export function Industries() {
               tabIndex={0}
               className="mt-8 rounded-[1.75rem] border border-line bg-canvas p-6 shadow-card sm:p-8 lg:p-10"
             >
-              <AnimatePresence mode="wait" initial={false}>
-              {selected ? (
-                <motion.div
-                  key={ind.id}
-                  initial={reduce ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}
-                  className="grid gap-10 lg:grid-cols-[1fr_1.15fr]"
-                >
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-teal-700">{ind.eyebrow}</p>
-                    <h3 className="mt-3 text-balance text-2xl font-extrabold tracking-[-0.02em] text-navy sm:text-[2rem]">{ind.headline}</h3>
-                    <p className="mt-4 leading-relaxed text-ink-muted">{ind.description}</p>
-                    <p className="mt-3 font-semibold text-navy">{ind.tagline}</p>
-                    <p className="mt-4 rounded-xl border border-amber/40 bg-amber-50 px-4 py-3 text-sm text-navy">{ind.buyerNote}</p>
-                    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                      <OpenOnboardingButton variant="primary">
-                        Discuss a {ind.label.toLowerCase()} campaign
-                        <ArrowIcon />
-                      </OpenOnboardingButton>
-                      {landingFor(ind.id) ? (
-                        <Link href={landingFor(ind.id)!.href} className="inline-flex items-center gap-1.5 px-1 text-sm font-bold text-teal-700 hover:underline">
-                          More about {landingFor(ind.id)!.label.toLowerCase()}
-                          <ArrowIcon className="h-4 w-4" />
-                        </Link>
-                      ) : null}
-                    </div>
+              <motion.div
+                key={ind.id}
+                initial={false}
+                animate={reduce ? undefined : { opacity: selected ? 1 : 0, y: selected ? 0 : 6 }}
+                transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
+                className="grid gap-10 lg:grid-cols-[1fr_1.15fr]"
+              >
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-teal-700">{ind.eyebrow}</p>
+                  <h3 className="mt-3 text-balance text-2xl font-extrabold tracking-[-0.02em] text-navy sm:text-[2rem]">{ind.headline}</h3>
+                  <p className="mt-4 leading-relaxed text-ink-muted">{ind.description}</p>
+                  <p className="mt-3 font-semibold text-navy">{ind.tagline}</p>
+                  <p className="mt-4 rounded-xl border border-amber/40 bg-amber-50 px-4 py-3 text-sm text-navy">{ind.buyerNote}</p>
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <OpenOnboardingButton
+                      variant="primary"
+                      verticals={
+                        ind.id === "insurance"
+                          ? ["Medicare", "Final Expense", "Life Insurance"]
+                          : ind.id === "home-services"
+                            ? ["Home Services", "HVAC"]
+                            : ind.id === "finance-insurance"
+                              ? ["Debt Settlement", "Student Loans"]
+                              : ["MVA", "SSDI", "Torts"]
+                      }
+                    >
+                      Discuss a {ind.label.toLowerCase()} campaign
+                      <ArrowIcon />
+                    </OpenOnboardingButton>
+                    {landingFor(ind.id) ? (
+                      <Link href={landingFor(ind.id)!.href} className="inline-flex items-center gap-1.5 px-1 text-sm font-bold text-teal-700 hover:underline">
+                        More about {landingFor(ind.id)!.label.toLowerCase()}
+                        <ArrowIcon className="h-4 w-4" />
+                      </Link>
+                    ) : null}
                   </div>
-                  <div>
-                    <h4 className="text-sm font-extrabold uppercase tracking-[0.14em] text-ink-subtle">Campaign types</h4>
-                    <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                      {ind.subServices.map((s, i) => (
-                        <motion.li
-                          key={s.name}
-                          initial={reduce ? false : { opacity: 0, y: 14, scale: 0.97 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ type: "spring", stiffness: 260, damping: 24, delay: 0.08 + i * 0.07 }}
-                          className="group relative overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-card-hover"
-                        >
-                          {(() => {
-                            const product = productFor(ind.id, s.icon);
-                            const inner = (
-                              <>
-                                <span className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-teal/15 to-transparent transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
-                                <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal via-teal-700 to-amber opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                                <span className="relative flex items-start justify-between gap-3">
-                                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-navy text-amber shadow-[0_10px_20px_-12px_rgba(20,37,61,0.7)] transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
-                                    <ServiceIcon name={s.icon} className="h-6 w-6" />
-                                  </span>
-                                  {product ? (
-                                    <span className="rounded-full border border-teal/30 bg-teal-50 px-2.5 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-teal-700">{product.badge}</span>
-                                  ) : null}
+                </div>
+                <div>
+                  <h4 className="text-sm font-extrabold uppercase tracking-[0.14em] text-ink-subtle">Campaign types</h4>
+                  <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                    {ind.subServices.map((s) => (
+                      <li
+                        key={s.name}
+                        className="group relative overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-card-hover"
+                      >
+                        {(() => {
+                          const product = productFor(ind.id, s.icon);
+                          const inner = (
+                            <>
+                              <span className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-teal/15 to-transparent transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
+                              <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal via-teal-700 to-amber opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+                              <span className="relative flex items-start justify-between gap-3">
+                                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-navy text-amber shadow-[0_10px_20px_-12px_rgba(20,37,61,0.7)] transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
+                                  <ServiceIcon name={s.icon} className="h-6 w-6" />
                                 </span>
-                                <span className="relative mt-4 block text-base font-extrabold tracking-tight text-navy">{s.name}</span>
-                                <span className="relative mt-1.5 block text-sm leading-relaxed text-ink-muted">{s.summary}</span>
-                              </>
-                            );
-                            return product ? (
-                              <Link href={`/${product.parent}/${product.slug}`} className="flex h-full flex-col p-5 text-left" aria-label={`${s.name}: see campaign details`}>
-                                {inner}
-                                <span className="relative mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-teal-700">
-                                  See campaign details
-                                  <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                </span>
-                              </Link>
-                            ) : (
-                              <div className="flex h-full flex-col p-5 text-left">{inner}</div>
-                            );
-                          })()}
-                        </motion.li>
-                      ))}
-                    </ul>
-                    <h4 className="mt-7 text-sm font-extrabold uppercase tracking-[0.14em] text-ink-subtle">What partners receive</h4>
-                    <ul className="mt-3 space-y-2">
-                      {ind.deliverables.map((d) => (
-                        <li key={d} className="flex gap-3 text-sm text-navy">
-                          <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-amber" aria-hidden="true" />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ) : null}
-              </AnimatePresence>
+                                {product ? (
+                                  <span className="rounded-full border border-teal/30 bg-teal-50 px-2.5 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-teal-700">{product.badge}</span>
+                                ) : null}
+                              </span>
+                              <span className="relative mt-4 block text-base font-extrabold tracking-tight text-navy">{s.name}</span>
+                              <span className="relative mt-1.5 block text-sm leading-relaxed text-ink-muted">{s.summary}</span>
+                            </>
+                          );
+                          return product ? (
+                            <Link href={`/${product.parent}/${product.slug}`} className="flex h-full flex-col p-5 text-left" aria-label={`${s.name}: see campaign details`}>
+                              {inner}
+                              <span className="relative mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-teal-700">
+                                See campaign details
+                                <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                              </span>
+                            </Link>
+                          ) : (
+                            <div className="flex h-full flex-col p-5 text-left">{inner}</div>
+                          );
+                        })()}
+                      </li>
+                    ))}
+                  </ul>
+                  <h4 className="mt-7 text-sm font-extrabold uppercase tracking-[0.14em] text-ink-subtle">What partners receive</h4>
+                  <ul className="mt-3 space-y-2">
+                    {ind.deliverables.map((d) => (
+                      <li key={d} className="flex gap-3 text-sm text-navy">
+                        <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-amber" aria-hidden="true" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
             </div>
           );
         })}
+
+        {/* Always-visible campaign directory so visitors and crawlers can jump directly to every vertical & product page in one click. */}
+        <div className="mt-8 rounded-2xl border border-line bg-canvas/70 p-5 sm:p-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-subtle">All campaign pages</h3>
+            <div className="flex flex-wrap gap-3 text-xs font-bold text-teal-700">
+              <Link href="/pay-per-call-leads" className="hover:underline">
+                Pay-per-call campaigns →
+              </Link>
+              <Link href="/live-transfer-leads" className="hover:underline">
+                Live transfer campaigns →
+              </Link>
+              <Link href="/lead-cost-calculator" className="hover:underline">
+                Break-even lead cost calculator →
+              </Link>
+            </div>
+          </div>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {products.map((p) => (
+              <li key={`${p.parent}/${p.slug}`}>
+                <Link
+                  href={`/${p.parent}/${p.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-navy transition-colors hover:border-teal hover:bg-teal-50 hover:text-teal-700"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

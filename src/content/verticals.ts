@@ -13,6 +13,7 @@ export const verticalOptions: VerticalOption[] = [
   { value: "Medicare", group: "Insurance" },
   { value: "Health", group: "Insurance" },
   { value: "Life Insurance", group: "Insurance" },
+  { value: "Mortgage Protection", group: "Insurance" },
   { value: "Home Insurance", group: "Insurance" },
   { value: "ACA", group: "Insurance" },
   { value: "USA Health", group: "Insurance" },

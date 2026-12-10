@@ -1,8 +1,10 @@
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
+import { hasContactPhone, siteConfig } from "@/config/site";
 import { OpenOnboardingButton } from "@/components/forms/OpenOnboardingButton";
 import { AnimatedGridPattern } from "@/components/ui/AnimatedGridPattern";
 import { BorderBeam } from "@/components/ui/BorderBeam";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { ContactLink } from "@/components/ui/ContactLink";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function CtaBand() {
@@ -26,6 +28,12 @@ export function CtaBand() {
                 <p className="mt-5 max-w-xl text-white/75 sm:text-lg">
                   Start with a short application or a message. Either way, the first conversation is about your criteria, not a sales pitch.
                 </p>
+                <p className="mt-4 text-sm text-white/75">
+                  Driving compliant US insurance calls or leads?{" "}
+                  <Link href="/publisher-partnerships" className="font-bold text-amber underline underline-offset-2 hover:text-white">
+                    Become a Publisher Partner →
+                  </Link>
+                </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
                 <OpenOnboardingButton variant="inverse" size="lg" className="justify-center">
@@ -35,6 +43,16 @@ export function CtaBand() {
                 <ButtonLink href="/#contact" variant="ghost" size="lg" className="justify-center border border-white/25 text-white hover:bg-white/10 hover:text-white">
                   {siteConfig.cta.contact}
                 </ButtonLink>
+                {hasContactPhone() ? (
+                  <ContactLink
+                    kind="phone"
+                    value={siteConfig.contact.phone}
+                    href={siteConfig.contact.phoneHref}
+                    className="pt-1 text-center text-xs font-bold text-white/80 hover:text-amber"
+                  >
+                    Or call / WhatsApp {siteConfig.contact.phone}
+                  </ContactLink>
+                ) : null}
               </div>
             </div>
             <BorderBeam size={160} duration={10} colorFrom="#e7ad52" colorTo="#0aa394" />

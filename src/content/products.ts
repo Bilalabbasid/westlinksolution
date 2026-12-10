@@ -156,11 +156,22 @@ export const products: ProductPage[] = [
     name: "Medicare leads",
     icon: "medicare",
     badge: "Live transfers",
-    title: "Medicare Leads & Live Transfers for Licensed Agents",
+    title: "Medicare Leads, T65 & Live Transfers for Agents",
     description:
-      "Medicare leads and live transfers from beneficiaries reviewing plan options, screened for eligibility and timing before your licensed agent picks up.",
-    keywords: ["medicare leads", "medicare live transfer leads", "medicare advantage leads", "medicare supplement leads", "turning 65 leads"],
-    h1: "Medicare leads screened for eligibility before your agent's time.",
+      "Buy screened Medicare leads, Turning 65 (T65) calls, Advantage (MAPD) & Medigap live transfers for licensed US agents. Scoped by state & county.",
+    keywords: [
+      "medicare leads",
+      "medicare leads for agents",
+      "medicare live transfers",
+      "turning 65 medicare leads",
+      "t65 medicare leads",
+      "medicare advantage leads",
+      "medicare supplement leads",
+      "inbound medicare leads",
+      "buy medicare leads",
+      "medicare leads cost",
+    ],
+    h1: "Medicare leads, T65 & live transfers screened before your agent picks up.",
     intro:
       "Medicare prospects are usually comparing options inside a window: turning 65, the annual enrollment period, a move, or a plan change. Because eligibility and timing decide whether a conversation can go anywhere, most Medicare partners choose live transfers so the campaign agent establishes those facts first.",
     format: {
@@ -216,11 +227,18 @@ export const products: ProductPage[] = [
     name: "Health insurance leads",
     icon: "health",
     badge: "Calls + web leads",
-    title: "Health Insurance Leads for Individual & Family Plans",
+    title: "Under-65 Health & ACA Insurance Leads & Live Transfers",
     description:
-      "Health insurance leads and calls from individuals and families choosing marketplace or private coverage, scoped by state and the plan types you sell.",
-    keywords: ["health insurance leads", "ACA leads", "individual health insurance leads", "health insurance calls", "under 65 health leads"],
-    h1: "Health insurance leads from people choosing coverage now.",
+      "Under-65 health insurance leads, ACA marketplace calls, and private health live transfers scoped to your licensed US states and plan types.",
+    keywords: [
+      "under 65 health insurance leads",
+      "health insurance leads",
+      "health insurance leads live transfer",
+      "ACA leads",
+      "individual health insurance leads",
+      "private health insurance leads",
+    ],
+    h1: "Under-65 health & ACA insurance leads from people choosing coverage now.",
     intro:
       "Under-65 health shoppers fall into a few situations: open enrollment, a job change, a new family member, or a plan that got too expensive. Each one asks a different first question, so health campaigns are scoped by plan type and state, and delivered as inbound calls or web leads to match how your agency enrolls.",
     format: {
@@ -275,12 +293,20 @@ export const products: ProductPage[] = [
     parent: "insurance-leads",
     name: "Life insurance leads",
     icon: "life",
-    badge: "Web leads",
-    title: "Life Insurance Leads for Term & Whole Life Agents",
+    badge: "Live transfers + web",
+    title: "Life Insurance Leads: Term, Whole Life & Warm Transfers",
     description:
-      "Life insurance leads from people protecting a family, mortgage, or business. Term and whole life prospects screened for age, state, and coverage goal.",
-    keywords: ["life insurance leads", "term life leads", "whole life insurance leads", "life insurance live transfers", "mortgage protection leads"],
-    h1: "Life insurance leads from people with a reason to buy now.",
+      "Buy exclusive or scoped term life, whole life, and mortgage protection leads via real-time web leads or warm live transfers for licensed US agents.",
+    keywords: [
+      "life insurance leads",
+      "buy life insurance leads",
+      "term life insurance leads",
+      "whole life insurance leads",
+      "life insurance live transfers",
+      "real time life insurance leads",
+      "mortgage protection leads",
+    ],
+    h1: "Life insurance leads & warm transfers for term and whole life agents.",
     intro:
       "Life insurance is bought after a trigger: a child, a mortgage, a marriage, a business loan, a health scare in the family. Our life campaigns reach people at those moments, screen for the facts an agent needs to quote, and deliver as web leads for agents who run appointments or as live transfers for telesales teams.",
     format: {
@@ -335,12 +361,19 @@ export const products: ProductPage[] = [
     parent: "insurance-leads",
     name: "Home insurance leads",
     icon: "home",
-    badge: "Web leads",
-    title: "Home Insurance Leads & Homeowners Quote Calls",
+    badge: "Web leads + calls",
+    title: "Homeowners & Home Insurance Leads & Bundle Quote Calls",
     description:
-      "Home insurance leads from homeowners buying, renewing, or shopping after a rate increase, screened for property state, ownership, and current coverage.",
-    keywords: ["home insurance leads", "homeowners insurance leads", "property insurance leads", "home insurance quote calls"],
-    h1: "Home insurance leads from homeowners shopping their policy.",
+      "Homeowners insurance leads and home-and-auto bundle quote calls from owners buying, renewing, or replacing coverage in your approved US ZIP codes.",
+    keywords: [
+      "home insurance leads",
+      "homeowners insurance leads",
+      "homeowner insurance leads",
+      "home and auto insurance leads",
+      "property insurance leads",
+      "home insurance quote calls",
+    ],
+    h1: "Homeowners & home insurance leads from owners shopping their policy.",
     intro:
       "Homeowners shop their policy when they buy, when the renewal arrives with a higher premium, or when a carrier pulls out of their state. We run homeowners campaigns as web leads and inbound quote calls, scoped by state and property type, so your agency talks to owners of the homes it can actually insure.",
     format: {
@@ -390,6 +423,72 @@ export const products: ProductPage[] = [
     ],
     related: ["auto-insurance-leads", "life-insurance-leads"],
   },
+  {
+    slug: "mortgage-protection-leads",
+    parent: "insurance-leads",
+    name: "Mortgage protection leads",
+    icon: "mortgage-protection",
+    badge: "Live transfers + web",
+    title: "Mortgage Protection Insurance Leads & Live Transfers",
+    description:
+      "Mortgage protection insurance leads and live transfers from homebuyers and refinancers looking to protect their mortgage balance, scoped by state and age.",
+    keywords: [
+      "mortgage protection leads",
+      "mortgage protection insurance leads",
+      "exclusive mortgage protection leads",
+      "mortgage protection live transfers",
+      "mortgage life insurance leads",
+    ],
+    h1: "Mortgage protection leads from homeowners protecting their family's home.",
+    intro:
+      "A new mortgage or refinance is one of the strongest life-insurance buying triggers. Westlink Solution runs mortgage protection insurance campaigns as real-time digital leads and screened live transfers — giving licensed agents an immediate, scalable alternative to slow direct mail lead drops.",
+    format: {
+      recommended: "Real-time exclusive web leads for appointment setters, live transfers for telesales",
+      why: "Homeowners often review mortgage protection alongside a spouse, making scheduled callbacks effective. Telesales teams that quote simplified-issue term or return-of-premium on the first call prefer screened transfers.",
+    },
+    screening: [
+      "State of residence and homeownership / recent mortgage or refinance status",
+      "Age range within your carriers' simplified-issue guidelines",
+      "Approximate mortgage balance or desired coverage amount",
+      "Whether coverage is for one borrower or co-borrowers / spouse",
+      "Tobacco status and preferred callback or appointment time",
+    ],
+    buyers: [
+      "Independent life and mortgage protection agents working multi-state phone or Zoom appointments",
+      "Mortgage protection IMOs and agencies scaling beyond physical mail drops",
+      "Telesales teams quoting simplified-issue term, ROP, and living-benefits policies",
+    ],
+    timing:
+      "Volume follows home closings and refinance cycles, peaking spring through early autumn with steady year-round demand across active housing states.",
+    compliance: [
+      "State life insurance licensing and carrier appointments for every campaign state",
+      "Clear advertising wording avoiding any implied affiliation with the homeowner's lender or mortgage servicer",
+      "Documented TCPA consent and call-recording disclosures",
+    ],
+    faqs: [
+      {
+        question: "How do digital mortgage protection leads compare to direct mail?",
+        answer:
+          "Direct mail reply cards take 2 to 4 weeks to return and carry upfront print and postage costs. Real-time digital leads and live transfers launch within days, scale across multiple states, and deliver timestamped consent records immediately.",
+      },
+      {
+        question: "Can we filter mortgage protection leads by age and approximate loan balance?",
+        answer:
+          "Yes. Target age bands, licensed states, and approximate coverage or mortgage brackets are written into your campaign specification before launch.",
+      },
+      {
+        question: "Are mortgage protection leads exclusive?",
+        answer:
+          "Exclusivity is set per campaign and documented in writing so you know whether each prospect is delivered solely to your agency.",
+      },
+      {
+        question: "Do your ads imply affiliation with a homeowner's lender?",
+        answer:
+          "No. Campaigns avoid implying affiliation with any bank, mortgage servicer, or government agency, and consent language is available for your compliance review before launch.",
+      },
+    ],
+    related: ["life-insurance-leads", "final-expense-leads"],
+  },
 
   // ---------------- Home services ----------------
   {
@@ -398,11 +497,21 @@ export const products: ProductPage[] = [
     name: "HVAC leads",
     icon: "hvac",
     badge: "Pay-per-call",
-    title: "HVAC Leads & Pay-Per-Call for Heating and Cooling Contractors",
+    title: "HVAC Pay-Per-Call & Heating and Cooling Leads",
     description:
-      "HVAC leads and inbound calls for repair, replacement, and maintenance, routed to your office in the service areas you choose during the hours you set.",
-    keywords: ["HVAC leads", "HVAC pay per call", "AC repair leads", "furnace replacement leads", "HVAC lead generation"],
-    h1: "HVAC leads that ring when the system fails.",
+      "HVAC pay-per-call, heating and cooling service leads, AC repair calls, and heat pump replacement leads routed to your trucks in your exact ZIP codes.",
+    keywords: [
+      "HVAC pay per call",
+      "HVAC leads",
+      "heating and cooling leads",
+      "HVAC service leads",
+      "heat pump leads",
+      "pay per call hvac leads",
+      "buy hvac leads",
+      "air conditioning leads",
+      "AC repair leads",
+    ],
+    h1: "HVAC pay-per-call & heating and cooling leads in your exact ZIP codes.",
     intro:
       "HVAC demand is urgent and seasonal: a failed air conditioner in July or a dead furnace in January gets fixed by whoever answers first. We run HVAC campaigns as pay-per-call for repair demand and as web leads for replacements and maintenance plans, scoped to the ZIP codes your trucks cover.",
     format: {
@@ -642,9 +751,16 @@ export const products: ProductPage[] = [
     badge: "Live transfers",
     title: "Student Loan Leads & Live Transfers for Assistance Firms",
     description:
-      "Student loan leads and live transfers from borrowers exploring consolidation, repayment, or forgiveness, screened for loan type and status first.",
-    keywords: ["student loan leads", "student loan live transfers", "student loan consolidation leads", "student debt relief leads"],
-    h1: "Student loan leads screened for loan type before the consultation.",
+      "Buy screened student loan leads and live transfers for federal consolidation, repayment, and borrower assistance firms. Filtered by loan type and state.",
+    keywords: [
+      "student loan leads",
+      "student loan lead",
+      "student loan lead generation",
+      "student loan live transfers",
+      "student loan consolidation leads",
+      "student debt relief leads",
+    ],
+    h1: "Student loan leads & live transfers screened for loan type first.",
     intro:
       "Borrowers looking for help with student loans are confused by changing programs, which makes screening essential: federal or private, in repayment or default, and which options the borrower is asking about. We run student loan campaigns separately from debt settlement, as live transfers or web leads, with questions scoped to the services you offer.",
     format: {
@@ -702,11 +818,19 @@ export const products: ProductPage[] = [
     name: "MVA leads",
     icon: "mva",
     badge: "Live transfers",
-    title: "MVA Leads: Motor Vehicle Accident Intake Calls for Law Firms",
+    title: "MVA Leads for Attorneys: Live Transfers & Pay-Per-Call",
     description:
-      "Motor vehicle accident leads as screened live transfers or pay-per-call, qualified for injury, treatment, fault, and representation before intake.",
-    keywords: ["MVA leads", "motor vehicle accident leads", "car accident leads for lawyers", "pay per call MVA leads", "personal injury intake calls"],
-    h1: "MVA leads screened for the facts your intake desk needs first.",
+      "Buy motor vehicle accident (MVA) leads for attorneys via screened live transfers or pay-per-call. Qualified for injury, treatment, fault & representation.",
+    keywords: [
+      "MVA leads",
+      "MVA leads for attorneys",
+      "buy MVA leads",
+      "motor vehicle accident leads",
+      "pay per call motor vehicle accident leads",
+      "MVA case leads",
+      "personal injury intake calls",
+    ],
+    h1: "MVA leads for attorneys, screened for the facts your intake desk needs.",
     intro:
       "A motor vehicle accident case turns on a few facts: was there an injury, was there treatment, who was at fault, and does the person already have a lawyer. Our MVA campaigns ask those questions in the same order every time and deliver the prospect to your intake desk as a live transfer or an inbound call, with the answers recorded.",
     format: {

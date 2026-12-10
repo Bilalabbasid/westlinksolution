@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSiteUrl, siteConfig } from "@/config/site";
+import { getSiteUrl, hasContactPhone, siteConfig } from "@/config/site";
 import { getLandingPage, landingPages } from "@/content/landing";
 import { industries } from "@/content/industries";
 import { getProductsFor } from "@/content/products";
 import { AnimatedGridPattern } from "@/components/ui/AnimatedGridPattern";
 import { BorderBeam } from "@/components/ui/BorderBeam";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { ContactLink } from "@/components/ui/ContactLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { OpenOnboardingButton } from "@/components/forms/OpenOnboardingButton";
+import { QuickCampaignForm } from "@/components/forms/QuickCampaignForm";
 import { ServiceIcon } from "@/components/home/ServiceIcon";
 import { CtaBand } from "@/components/home/CtaBand";
 
@@ -32,11 +34,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const page = getLandingPage(slug);
   if (!page) return { title: "Page not found" };
   return {
-    title: page.title,
+    title: { absolute: page.title },
     description: page.description,
     keywords: page.keywords,
     alternates: { canonical: `/${page.slug}` },
-    openGraph: { title: `${page.title} | ${siteConfig.brandName}`, description: page.description, url: `/${page.slug}` },
+    openGraph: { title: page.title, description: page.description, url: `/${page.slug}` },
   };
 }
 
@@ -52,7 +54,7 @@ function structuredData(slug: string) {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: `${page.title} | ${siteConfig.brandName}`,
+        name: page.title,
         description: page.description,
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
@@ -107,7 +109,10 @@ export default async function LandingPageRoute({ params }: { params: Promise<Par
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page.slug)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page.slug)).replace(/</g, "\\u003c") }}
+      />
 
       <section className="relative overflow-hidden border-b border-line bg-white">
         <AnimatedGridPattern numSquares={20} maxOpacity={0.16} className="[mask-image:radial-gradient(700px_circle_at_85%_30%,white,transparent)]" />
@@ -137,14 +142,27 @@ export default async function LandingPageRoute({ params }: { params: Promise<Par
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">{page.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <OpenOnboardingButton size="lg" className="justify-center">
-                {siteConfig.cta.primary}
+              <ButtonLink href="#request-quote" variant="primary" size="lg" className="justify-center">
+                {page.heroCtaLabel ?? "Get campaign quote"}
                 <ArrowIcon className="h-5 w-5" />
-              </OpenOnboardingButton>
-              <ButtonLink href="/#contact" variant="secondary" size="lg" className="justify-center">
-                {siteConfig.cta.contact}
               </ButtonLink>
+              <OpenOnboardingButton variant="secondary" size="lg" verticals={page.defaultVerticals} className="justify-center">
+                {siteConfig.cta.primary}
+              </OpenOnboardingButton>
             </div>
+            {hasContactPhone() ? (
+              <p className="mt-3.5 text-sm text-ink-muted">
+                Prefer to speak now?{" "}
+                <ContactLink
+                  kind="phone"
+                  value={siteConfig.contact.phone}
+                  href={siteConfig.contact.phoneHref}
+                  className="font-bold text-teal-700 underline underline-offset-2 hover:text-navy"
+                >
+                  Call or WhatsApp {siteConfig.contact.phone}
+                </ContactLink>
+              </p>
+            ) : null}
             <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Campaign basics">
               {page.chips.map((c) => (
                 <li key={c} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-500 shadow-card">
@@ -261,16 +279,26 @@ export default async function LandingPageRoute({ params }: { params: Promise<Par
             ))}
           </ol>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <OpenOnboardingButton className="justify-center">
-              {siteConfig.cta.primary}
+            <ButtonLink href="#request-quote" variant="primary" className="justify-center">
+              Request campaign pricing
               <ArrowIcon className="h-4 w-4" />
+            </ButtonLink>
+            <OpenOnboardingButton variant="secondary" verticals={page.defaultVerticals} className="justify-center">
+              {siteConfig.cta.primary}
             </OpenOnboardingButton>
-            <ButtonLink href="/#how-it-works" variant="ghost" className="justify-center">
-              See the full partnership process
+            <ButtonLink href="/lead-cost-calculator" variant="ghost" className="justify-center">
+              Calculate break-even CPL
             </ButtonLink>
           </div>
         </div>
       </section>
+
+      <QuickCampaignForm
+        campaignLabel={page.eyebrow}
+        defaultFormat={page.defaultFormat}
+        heading={page.quoteHeading}
+        subheading={page.quoteSubheading}
+      />
 
       <section className="py-14 sm:py-20" aria-labelledby="landing-faq">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
